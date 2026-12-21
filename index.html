@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPEED RUSH TURBO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07101f;color:#f5f8ff;font-family:Arial,"Noto Sans KR",sans-serif}
+header{text-align:center;padding:20px 10px;background:linear-gradient(110deg,#101c39,#075477);border-bottom:2px solid #42dcff}
+header h1{margin:0;color:#42dcff;font-size:29px;letter-spacing:2px}
+header p{color:#c8d9ef;margin:8px 0 0}
+main{max-width:900px;margin:auto;padding:12px}
+.panel{background:#142440;border:1px solid #345578;border-radius:17px;padding:16px;margin:14px 0}
+h2{color:#42dcff;margin-top:5px}
+h3{color:#ffd166}
+p{line-height:1.75}
+.small{font-size:13px;color:#c0d0e5;line-height:1.8}
+.explain{background:#0b2d4b;border-left:4px solid #42dcff;padding:14px;border-radius:9px;line-height:1.9;margin:12px 0}
+.example{background:#213653;padding:13px;border-radius:10px;margin:12px 0;line-height:1.9}
+.math{text-align:center;font-size:21px;font-weight:bold;color:#fff;margin:12px 0;line-height:1.6}
+.stats{display:flex;justify-content:space-around;gap:8px;flex-wrap:wrap}
+.stat{background:#203957;border-radius:10px;padding:10px;text-align:center;min-width:85px;font-size:12px;color:#c7d9ed}
+.stat strong{display:block;font-size:21px;color:#42dcff;margin-top:5px}
+button{background:#42dcff;color:#071526;border:0;border-radius:9px;padding:11px 15px;margin:5px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.4;cursor:not-allowed}
+.choice{display:block;width:100%;text-align:left;background:#294362;color:white;border:1px solid #526d8d;margin:8px 0}
+.gold{background:#ffd166}
+.green{background:#43dfa0}
+.secondary{background:#354e70;color:white}
+.feedback{color:#ffd166;font-weight:bold;min-height:25px;line-height:1.7}
+.hidden{display:none!important}
+.badge{background:#244b6b;padding:5px 10px;border-radius:20px;font-size:12px;color:#bceeff}
+.track{background:#28384d;border:2px solid #60748c;border-radius:10px;overflow:hidden;margin:12px 0}
+.lane{height:60px;position:relative;background:repeating-linear-gradient(90deg,#35465b 0 35px,#29394d 35px 70px);border-bottom:1px dashed #8498b0}
+.lane:last-child{border:0}
+.lane-label{position:absolute;top:3px;left:7px;font-size:10px}
+.car{position:absolute;left:0;top:20px;font-size:27px;transition:left .35s}
+.finishline{position:absolute;right:5px;height:100%;border-left:4px dashed white}
+.boostbar{height:13px;background:#293d59;border-radius:20px;overflow:hidden;flex:1}
+#boostFill{height:100%;width:0;background:linear-gradient(90deg,#36d9ff,#ffe16a,#ff8c42)}
+.boostwrap{display:flex;align-items:center;gap:8px;margin:12px 0}
+.distance{display:flex;justify-content:space-between;font-size:11px;color:#c4d5e9}
+#sandwich{position:relative;background:#f1c77c;border:5px solid #9c693c;border-radius:15px;max-width:400px;margin:15px auto;padding:12px}
+.layer{height:15px;border-radius:9px;margin:5px 0}
+.bread{background:#ffe5ad}.ham{background:#e97878}.cheese{background:#ffdc45}.lettuce{background:#70d47b}
+.cutline{position:absolute;top:0;bottom:0;border-left:3px dashed #d32626}
+#artCanvas{display:block;width:100%;max-width:620px;margin:12px auto;background:white;border-radius:10px}
+.step{background:#1c3553;padding:12px;border-radius:10px;margin:10px 0}
+.step b{color:#ffd166}
+input{padding:11px;border-radius:8px;border:1px solid #7890aa;font-size:16px;max-width:100%}
+footer{text-align:center;color:#8299b8;padding:20px}
+.start-screen{min-height:430px;text-align:center;border:2px solid #42dcff;background:radial-gradient(circle at 50% 25%,#174c70,#081326 65%);position:relative;overflow:hidden}
+.start-screen:before,.start-screen:after{content:"";position:absolute;width:160%;height:3px;background:#42dcff;left:-30%;transform:rotate(-12deg);opacity:.35}
+.start-screen:before{top:90px}.start-screen:after{top:330px}
+.hero-title{font-size:clamp(30px,7vw,58px);font-weight:1000;color:#42dcff;text-shadow:0 0 18px #168ab7;letter-spacing:3px;margin:18px 0}
+.hero-car{font-size:65px;margin:18px 0;filter:drop-shadow(0 0 12px #42dcff)}
+.start-button{font-size:22px;padding:17px 45px;background:linear-gradient(100deg,#42dcff,#ffd166);box-shadow:0 0 20px #168ab7;letter-spacing:2px}
+.countdown{font-size:45px;font-weight:bold;color:#ffd166;min-height:60px}
+.round-result{background:#203957;border-radius:12px;padding:13px;margin:10px 0}
+table{width:100%;border-collapse:collapse;margin:12px 0}
+td,th{border:1px solid #45617f;padding:9px;text-align:center}
+th{color:#42dcff;background:#203957}
+
+.car-select-title{margin-top:22px;color:#ffd166}
+.car-select-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;max-width:500px;margin:12px auto}
+.car-select-card{background:#1b3552;border:2px solid #45617f;border-radius:12px;padding:12px 6px;cursor:pointer;color:white;transition:.2s}
+.car-select-card:hover{border-color:#42dcff;transform:translateY(-2px)}
+.car-select-card.selected{border:2px solid #42dcff;background:#245477;box-shadow:0 0 15px #42dcff88}
+.car-select-icon{display:block;font-size:38px;margin-bottom:5px}
+.car-select-name{font-weight:bold}
+.car-select-label{font-size:11px;color:#ffd166;margin-top:5px;min-height:14px}
+@media(max-width:420px){
+ .car-select-grid{gap:7px}
+ .car-select-card{padding:9px 4px}
+ .car-select-icon{font-size:32px}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>🏎 SPEED RUSH TURBO</h1>
+<p>CALCULUS GRAND PRIX · THINK · SOLVE · RACE</p>
+</header>
+
+<main>
+
+<section class="panel start-screen" id="home">
+ <div class="badge">THE ULTIMATE CALCULUS CHALLENGE</div>
+ <div class="hero-title">SPEED RUSH<br>TURBO</div>
+ <div class="hero-car">🏎️　🚙</div>
+ <h2>3 ROUNDS · 1,000 METERS</h2>
+ <p>세 번의 레이스를 통해 최종 챔피언에 도전하라!</p>
+ <div class="stats">
+  <div class="stat">ROUND 1<strong>500m</strong></div>
+  <div class="stat">ROUND 2<strong>250m</strong></div>
+  <div class="stat">ROUND 3<strong>250m</strong></div>
+ </div>
+
+ <h3 class="car-select-title">🚘 SELECT YOUR CAR</h3>
+ <p class="small">레이스에 출전할 자동차를 선택해 줘!</p>
+ <div class="car-select-grid">
+  <div class="car-select-card" id="carOption0" onclick="selectCar(0)">
+   <span class="car-select-icon">🏎️</span>
+   <div class="car-select-name">스포츠카</div>
+   <div class="car-select-label" id="carLabel0"></div>
+  </div>
+  <div class="car-select-card" id="carOption1" onclick="selectCar(1)">
+   <span class="car-select-icon">🚗</span>
+   <div class="car-select-name">슈퍼카</div>
+   <div class="car-select-label" id="carLabel1"></div>
+  </div>
+  <div class="car-select-card" id="carOption2" onclick="selectCar(2)">
+   <span class="car-select-icon">🏁</span>
+   <div class="car-select-name">레이싱카</div>
+   <div class="car-select-label" id="carLabel2"></div>
+  </div>
+  <div class="car-select-card" id="carOption3" onclick="selectCar(3)">
+   <span class="car-select-icon">🚙</span>
+   <div class="car-select-name">네온카</div>
+   <div class="car-select-label" id="carLabel3"></div>
+  </div>
+ </div>
+ <p class="small" id="carPreview">자동차를 선택해 줘!</p>
+
+ <div class="countdown" id="countdown"></div>
+ <button class="start-button" id="startButton" onclick="startGame()" disabled>자동차를 선택해 줘!</button>
+ <p class="small">정답을 맞히고 부스터를 모아 라운드별 우승을 차지하자!</p>
+</section>
+
+<section class="panel hidden" id="racePanel">
+ <div class="stats">
+  <div class="stat">TOTAL SCORE<strong id="score">0</strong></div>
+  <div class="stat">ROUND SCORE<strong id="roundScore">0</strong></div>
+  <div class="stat">BOOST<strong id="boostNum">0%</strong></div>
+  <div class="stat">ROUND<strong id="roundNum">1 / 3</strong></div>
+ </div>
+ <div class="boostwrap">
+  ⚡ BOOST
+  <div class="boostbar"><div id="boostFill"></div></div>
+  <button class="gold" id="boostBtn" onclick="useBoost()" disabled>BOOST!</button>
+ </div>
+ <h3>🏁 HEAD-TO-HEAD RACE</h3>
+ <div class="track">
+  <div class="lane">
+   <span class="lane-label">YOU</span>
+   <div class="car" id="myCar">🏎️</div>
+   <div class="finishline"></div>
+  </div>
+  <div class="lane">
+   <span class="lane-label">RIVAL 🚙</span>
+   <div class="car" id="rivalCar">🚙</div>
+   <div class="finishline"></div>
+  </div>
+ </div>
+ <div class="distance"><span>START · 0m</span><span id="finishDistance">FINISH · 500m</span></div>
+ <p class="small" id="raceStatus">설명을 읽는 동안에는 경주가 멈춰 있어!</p>
+</section>
+
+<section class="panel hidden" id="r1">
+ <span class="badge">ROUND 1 · 500M</span>
+ <h2>⚡ 미적분 종합 퀴즈</h2>
+ <div class="explain">
+ <b>문제를 풀기 전에 핵심 개념부터 살펴보자!</b><br><br>
+ <b>① 미분</b><br>
+ 함수가 얼마나 빠르게 변하는지 알아보는 방법이야. 그래프에서는 특정 점에서의 접선 기울기를 의미해.<br><br>
+ <b>② 적분</b><br>
+ 작은 양을 계속 더해 전체의 누적량을 구하는 방법이야. 정적분은 그래프와 x축 사이의 부호를 고려한 넓이와 관련 있어.<br><br>
+ <b>③ 속도</b><br>
+ 위치를 시간에 대해 미분하면 순간속도를 구할 수 있어.<br><br>
+ <b>④ 연속</b><br>
+ 그래프가 해당 점에서 끊어지지 않고 이어지는 성질이야. 좌극한, 우극한, 함수값이 모두 같아야 해.<br><br>
+ <b>⑤ 미분가능</b><br>
+ 해당 점에서 접선의 기울기를 하나로 정할 수 있는 성질이야. 미분가능하면 연속이지만, 연속이라고 항상 미분가능한 것은 아니야.<br><br>
+ <b>⑥ 최대·최소</b><br>
+ 함수가 가장 큰 값이나 가장 작은 값을 갖는 지점을 찾는 거야.
+ </div>
+ <div class="example">
+ <b>간단한 예시</b>
+ <div class="math">f(x) = 2x² + 3x</div>
+ x²을 미분하면 2x, 2x²을 미분하면 4x가 돼.
+ <div class="math">f'(x) = 4x + 3</div>
+ </div>
+ <button onclick="beginQuiz()">설명 확인 완료 · 500m 레이스 시작!</button>
+ <div id="quizArea" class="hidden">
+  <div class="stats">
+   <div class="stat">QUESTION<strong id="qProgress">1 / 12</strong></div>
+   <div class="stat">CORRECT<strong id="qCorrect">0</strong></div>
+  </div>
+  <h3 id="qCategory"></h3>
+  <p id="qText"></p>
+  <div id="qChoices"></div>
+  <div id="qInputArea" class="hidden">
+   <input id="qInput" placeholder="답을 입력해 줘">
+   <button onclick="submitTyped()">제출</button>
+  </div>
+  <p class="feedback" id="qFeedback"></p>
+  <button id="nextQ" class="green hidden" onclick="nextQuestion()">다음 문제 →</button>
+ </div>
+</section>
+
+<section class="panel hidden" id="r2">
+ <span class="badge">ROUND 2 · 250M</span>
+ <h2>🥪 샌드위치 정리 연구소</h2>
+
+ <div class="explain">
+ <h3>1. 샌드위치 정리란?</h3>
+ 먼저 샌드위치를 떠올려 보자!<br>
+ 빵 두 장 사이에 햄과 치즈가 끼어 있지? 가운데 재료는 위쪽 빵보다 위로 올라갈 수도 없고, 아래쪽 빵보다 아래로 내려갈 수도 없어.<br><br>
+ 수학에서도 비슷한 상황이 있어. 어떤 함수가 다른 두 함수 사이에 끼어 있는 상황이야.
+ <div class="math">g(x) ≤ f(x) ≤ h(x)</div>
+ 여기서 f(x)는 가운데 함수, g(x)와 h(x)는 아래와 위에서 가운데 함수를 감싸는 함수야.
+ </div>
+
+ <div class="explain">
+ <h3>2. 왜 가운데 함수의 극한도 같아질까?</h3>
+ 아래쪽 함수 g(x)가 3에 가까워지고, 위쪽 함수 h(x)도 3에 가까워진다고 해 보자.<br><br>
+ 가운데 함수 f(x)는 항상 두 함수 사이에 있어. 양쪽이 모두 3으로 좁혀지면 가운데 함수도 3에서 벗어날 수 없겠지?<br><br>
+ 그래서 가운데 함수도 3으로 수렴하게 돼!
+ <div class="math">lim g(x) = lim h(x) = 3</div>
+ <div class="math">∴ lim f(x) = 3</div>
+ </div>
+
+ <div class="example">
+ <h3>3. 실제 수학 예제</h3>
+ <div class="math">-x² ≤ x² sin(1/x) ≤ x²</div>
+ sin(1/x)의 값은 항상 -1과 1 사이이기 때문이야.<br>
+ 따라서 x²을 곱하면 가운데 함수는 -x²과 x² 사이에 있게 돼.<br><br>
+ x가 0에 가까워질 때 양쪽을 살펴보자.
+ <div class="math">lim(-x²) = 0</div>
+ <div class="math">lim x² = 0</div>
+ 양쪽 함수가 모두 0으로 수렴하므로 가운데 함수도 0으로 수렴해!
+ <div class="math">lim x² sin(1/x) = 0</div>
+ </div>
+
+ <div class="explain">
+ <h3>4. 꼭 기억해야 할 세 가지</h3>
+ ① 가운데 함수가 두 함수 사이에 있어야 해.<br>
+ ② 아래쪽 함수와 위쪽 함수의 극한이 같아야 해.<br>
+ ③ 그 공통된 값이 가운데 함수의 극한이 돼.<br><br>
+ 이 세 가지가 샌드위치 정리의 핵심이야.
+ </div>
+
+ <button onclick="beginSandwich()">이해했어요! 250m 레이스 시작</button>
+
+ <div id="sandwichQuiz" class="hidden">
+  <div class="stats">
+   <div class="stat">MISSION<strong id="sProgress">1 / 5</strong></div>
+  </div>
+  <h3 id="sTitle"></h3>
+  <p id="sQuestion"></p>
+  <div id="sChoices"></div>
+  <div id="sTypedArea" class="hidden">
+   <input id="sInput" placeholder="극한값을 입력해 줘">
+   <button onclick="submitSandwichTyped()">제출</button>
+  </div>
+  <p class="feedback" id="sFeedback"></p>
+  <button id="sNext" class="green hidden" onclick="nextSandwich()">다음 단계 →</button>
+ </div>
+
+ <div id="cutArea" class="hidden">
+  <h3>🔪 FINAL MISSION · 샌드위치 직접 조각내기</h3>
+  <div class="explain">
+   이제 직접 샌드위치를 잘라 보자!<br>
+   아래 샌드위치를 세 번 자르면 네 조각이 돼. 자르기 버튼을 누를 때마다 절단선이 하나씩 생겨.
+  </div>
+  <div id="sandwich">
+   <div class="layer bread"></div>
+   <div class="layer ham"></div>
+   <div class="layer cheese"></div>
+   <div class="layer lettuce"></div>
+   <div class="layer ham"></div>
+   <div class="layer bread"></div>
+  </div>
+  <p id="cutCount">조각 수: 1 / 4</p>
+  <button onclick="cutSandwich()">🔪 샌드위치 자르기</button>
+  <p class="feedback" id="cutFeedback"></p>
+ </div>
+</section>
+
+<section class="panel hidden" id="r3">
+ <span class="badge">ROUND 3 · 250M</span>
+ <h2>🎨 접선으로 만드는 스트링아트</h2>
+
+ <div class="explain">
+ <h3>1. 스트링아트란 무엇일까?</h3>
+ 스트링아트는 여러 개의 직선을 일정한 규칙에 따라 연결하거나 겹쳐서 곡선처럼 보이는 아름다운 무늬를 만드는 활동이야.<br><br>
+ 실제로는 직선만 사용했는데, 직선들이 많이 모이면 곡선처럼 보이는 모양이 만들어져.<br><br>
+ 이번 게임에서는 하나의 곡선 위에 있는 여러 점에서 접선을 그려서 스트링아트 작품을 만들 거야.
+ </div>
+
+ <div class="example">
+ <h3>2. 먼저 그래프와 접선을 알아보자!</h3>
+ 함수의 그래프는 x값에 따라 y값이 어떻게 변하는지를 나타내는 그림이야.
+ <div class="math">f(x) = x²</div>
+ <div class="math">x=1 → y=1</div>
+ <div class="math">x=2 → y=4</div>
+ <div class="math">x=3 → y=9</div>
+ 이렇게 점들이 모이면 위쪽으로 휘어진 포물선 모양이 만들어져.
+ </div>
+
+ <div class="explain">
+ <h3>3. 접선은 무엇일까?</h3>
+ 접선은 곡선과 한 점에서 만나면서, 그 점에서 곡선이 뻗어 나가는 방향을 나타내는 직선이야.<br><br>
+ 쉽게 말해 곡선에 자를 살짝 대고 그 점에서 가장 자연스럽게 맞닿도록 그은 직선이라고 생각하면 돼.<br><br>
+ 곡선의 모양은 계속 바뀌지만, 접선은 직선이기 때문에 기울기가 일정해.
+ </div>
+
+ <div class="example">
+ <h3>4. 접선의 기울기는 어떻게 구할까?</h3>
+ 접선의 기울기는 미분을 이용해 구할 수 있어.
+ <div class="math">f(x) = x²</div>
+ <div class="math">f'(x) = 2x</div>
+ 도함수 f'(x)는 각 x에서 접선의 기울기를 알려줘.<br>
+ 예를 들어 x=2인 점에서 접선의 기울기는
+ <div class="math">f'(2) = 2 × 2 = 4</div>
+ 즉, 기울기가 4인 직선을 그리면 되는 거야.
+ </div>
+
+ <div class="explain">
+ <h3>5. 접선의 방정식은 어떻게 구할까?</h3>
+ <div class="math">y - y₁ = m(x - x₁)</div>
+ 여기서 x₁, y₁은 접점의 좌표이고 m은 접선의 기울기야.<br><br>
+ f(x)=x²에서 x=a인 점의 좌표는 (a,a²)이야. 기울기는 f'(a)=2a야.<br><br>
+ 공식에 대입하면
+ <div class="math">y - a² = 2a(x - a)</div>
+ 정리하면
+ <div class="math">y = 2ax - a²</div>
+ 이 식이 바로 접선의 방정식이야!
+ </div>
+
+ <div class="example">
+ <h3>6. 실제로 숫자를 넣어 계산해 보자!</h3>
+ a=1을 넣어 보자. 접점은 (1,1), 기울기는 2야.
+ <div class="math">y - 1 = 2(x - 1)</div>
+ <div class="math">y - 1 = 2x - 2</div>
+ <div class="math">y = 2x - 1</div>
+ 이렇게 접선의 방정식이 완성돼!
+ </div>
+
+ <div class="explain">
+ <h3>7. 이제 여러 접선을 그려 보자!</h3>
+ a=1일 때는 y=2x-1이 만들어져.<br>
+ a=2일 때는 y=4x-4가 만들어져.<br>
+ a=3일 때는 y=6x-9가 만들어져.<br><br>
+ a값이 달라지면 접점도 달라지고, 기울기도 달라지기 때문에 서로 다른 직선이 만들어져.<br>
+ 여러 접선을 한꺼번에 그리면 직선들이 겹치면서 곡선처럼 보이는 무늬가 만들어져!
+ </div>
+
+ <button onclick="showTangentStep(1)">설명을 다 읽었어요! 마지막 레이스 시작</button>
+
+ <div id="tangent1" class="hidden">
+  <h3>MISSION 3-1 · 접선의 기울기</h3>
+  <div class="step">
+   함수는 f(x)=x²이야.<br>
+   x=1인 점에서 접점은 (1,1), 기울기는 f'(1)=2야.<br>
+   따라서 접선은 y-1=2(x-1), 즉 y=2x-1이 돼.
+  </div>
+  <p>그럼 x=2인 점에서 접선의 기울기는 얼마일까?</p>
+  <button class="choice" onclick="answerTangent1(false)">① 2</button>
+  <button class="choice" onclick="answerTangent1(true)">② 4</button>
+  <button class="choice" onclick="answerTangent1(false)">③ 6</button>
+  <p class="feedback" id="t1Feedback"></p>
+  <button id="t1Next" class="green hidden" onclick="showTangentStep(2)">다음 단계 →</button>
+ </div>
+
+ <div id="tangent2" class="hidden">
+  <h3>MISSION 3-2 · a값을 직접 대입해 보자!</h3>
+  <div class="explain">
+   접선의 일반식은
+   <div class="math">y = 2ax - a²</div>
+   이야.<br>
+   a에 1, 2, 3, 4를 차례대로 넣으면 서로 다른 접선의 방정식을 얻을 수 있어.
+  </div>
+  <p id="tangentQuestion"></p>
+  <div id="tangentChoices"></div>
+  <p class="feedback" id="t2Feedback"></p>
+  <button id="t2Next" class="green hidden" onclick="nextTangentValue()">다음 접선 →</button>
+ </div>
+
+ <div id="tangent3" class="hidden">
+  <h3>MISSION 3-3 · 나만의 스트링아트 작품 완성</h3>
+  <div class="explain">
+   드디어 마지막 미션이야!<br><br>
+   아래 버튼을 누르면 f(x)=x²의 그래프와 여러 접선이 함께 나타나.<br>
+   직선이 모여 곡선처럼 보이는 모양을 관찰해 봐!
+  </div>
+  <canvas id="artCanvas" width="640" height="430"></canvas>
+  <button class="gold" onclick="drawTangentArtwork()">✨ 나만의 스트링아트 작품 만들기</button>
+  <p id="artCaption" class="small">작품 만들기 버튼을 눌러 봐!</p>
+  <label><input type="checkbox" id="artObserved"> 여러 직선이 모여 곡선처럼 보이는 무늬를 만든다는 것을 확인했어.</label><br><br>
+  <label><input type="checkbox" id="artCompared"> a값이 달라지면 접점과 기울기도 달라진다는 것을 확인했어.</label>
+  <br>
+  <button class="green" onclick="completeArt()">작품 완성 인증하기</button>
+  <p class="feedback" id="artFeedback"></p>
+ </div>
+</section>
+
+<section class="panel hidden" id="roundResult">
+ <h2 id="roundResultTitle">ROUND RESULT</h2>
+ <div class="stats">
+  <div class="stat">MY DISTANCE<strong id="myRoundDistance">0m</strong></div>
+  <div class="stat">RIVAL DISTANCE<strong id="rivalRoundDistance">0m</strong></div>
+  <div class="stat">ROUND PLACE<strong id="roundPlace">-</strong></div>
+ </div>
+ <div class="round-result">
+  <h3 id="roundWinner"></h3>
+  <p id="roundScoreMessage"></p>
+ </div>
+ <button class="green" id="nextRoundButton" onclick="goNextRound()">다음 라운드 →</button>
+</section>
+
+<section class="panel hidden" id="finish">
+ <h2>🏆 GRAND PRIX · FINAL RESULT</h2>
+ <h3 id="finishMessage"></h3>
+ <div class="stats">
+  <div class="stat">MY TOTAL<strong id="finalScore">0</strong></div>
+  <div class="stat">RIVAL TOTAL<strong id="rivalFinalScore">0</strong></div>
+  <div class="stat">FINAL PLACE<strong id="finalPlace">-</strong></div>
+ </div>
+ <h3>📊 ROUND RESULTS</h3>
+ <table>
+  <thead><tr><th>라운드</th><th>거리</th><th>내 점수</th><th>내 순위</th></tr></thead>
+  <tbody id="resultTable"></tbody>
+ </table>
+ <p id="finalExplanation"></p>
+ <button onclick="location.reload()">다시 도전하기</button>
+</section>
+
+</main>
+<footer>SPEED RUSH TURBO · THINK, SOLVE & RACE</footer>
+
+<script>
+const ROUND_LENGTHS={1:500,2:250,3:250};
+let score=0,rivalScore=0,round=1,boost=0;
+let playerMeters=0,rivalMeters=0,roundScore=0;
+let raceTimer=null,raceActive=false,finished=false;
+let roundResults=[];
+let roundPlace=0;
+
+let selectedCar=null;
+const playerCars=[
+ {name:'스포츠카',icon:'🏎️'},
+ {name:'슈퍼카',icon:'🚗'},
+ {name:'레이싱카',icon:'🏁'},
+ {name:'네온카',icon:'🚙'}
+];
+
+function selectCar(n){
+ selectedCar=n;
+ for(let i=0;i<playerCars.length;i++){
+  $('carOption'+i).classList.toggle('selected',i===n);
+  $('carLabel'+i).textContent=i===n?'✓ SELECTED':'';
+ }
+ $('carPreview').textContent='선택한 자동차: '+playerCars[n].icon+' '+playerCars[n].name;
+ $('startButton').disabled=false;
+ $('startButton').textContent='🏁 START RACE!';
+}
+
+function $(id){return document.getElementById(id)}
+function showOnly(id){
+ ['home','r1','r2','r3','roundResult','finish'].forEach(x=>$(x).classList.add('hidden'));
+ if(id)$(id).classList.remove('hidden');
+}
+function update(){
+ $('score').textContent=score;
+ $('roundScore').textContent=roundScore;
+ $('boostNum').textContent=boost+'%';
+ $('boostFill').style.width=boost+'%';
+ $('boostBtn').disabled=boost<100||!raceActive;
+ $('roundNum').textContent=round+' / 3';
+ let length=ROUND_LENGTHS[round];
+ $('finishDistance').textContent='FINISH · '+length+'m';
+ $('myCar').style.left=Math.min(96,playerMeters/length*96)+'%';
+ $('rivalCar').style.left=Math.min(96,rivalMeters/length*96)+'%';
+ $('raceStatus').textContent=raceActive?
+  (playerMeters>=rivalMeters?'🔥 현재 라이벌보다 앞서고 있어!':'⚠️ 라이벌을 따라잡아 보자!'):
+  '📘 학습 시간! 라이벌과 내 자동차가 모두 멈춰 있어.';
+}
+function startGame(){
+ if(selectedCar===null)return;
+ $('startButton').disabled=true;
+ $('myCar').textContent=playerCars[selectedCar].icon;
+ let count=3;
+ $('countdown').textContent=count;
+ let timer=setInterval(()=>{
+  count--;
+  if(count>0)$('countdown').textContent=count;
+  else{
+   clearInterval(timer);
+   $('countdown').textContent='GO!!!';
+   $('racePanel').classList.remove('hidden');
+   startRound(1);
+  }
+ },800);
+}
+function startRound(n){
+ clearInterval(raceTimer);
+ round=n;playerMeters=0;rivalMeters=0;roundScore=0;boost=0;
+ raceActive=false;
+ showOnly('r'+n);
+ update();
+}
+function startRaceTimer(){
+ if(raceActive||finished)return;
+ raceActive=true;
+ update();
+ raceTimer=setInterval(()=>{
+  if(!raceActive||finished)return;
+  rivalMeters=Math.min(ROUND_LENGTHS[round],rivalMeters+8);
+  update();
+ },2500);
+}
+function pauseRace(){
+ raceActive=false;
+ clearInterval(raceTimer);
+ update();
+}
+function reward(points=100,advance=35){
+ if(finished)return;
+ score+=points;
+ roundScore+=points;
+ boost=Math.min(100,boost+25);
+ playerMeters=Math.min(ROUND_LENGTHS[round],playerMeters+advance);
+ update();
+}
+function wrongAnswer(id){
+ if(finished)return;
+ playerMeters=Math.max(0,playerMeters-12);
+ rivalMeters=Math.min(ROUND_LENGTHS[round],rivalMeters+7);
+ update();
+ if(id)$(id).textContent='❌ 오답! 자동차가 뒤로 밀려났어. 다시 생각해 보자!';
+}
+function useBoost(){
+ if(boost<100||!raceActive||finished)return;
+ boost=0;
+ playerMeters=Math.min(ROUND_LENGTHS[round],playerMeters+45);
+ update();
+ $('raceStatus').textContent='🚀 TURBO BOOST!! 45m 전진!';
+}
+function completeRound(){
+ pauseRace();
+ let won=playerMeters>=rivalMeters;
+ roundPlace=won?1:2;
+ let bonus=won?300:100;
+ score+=bonus;roundScore+=bonus;
+ if(won)rivalScore+=100;
+ else rivalScore+=300;
+ roundResults.push({
+  round:round,length:ROUND_LENGTHS[round],
+  score:roundScore,place:roundPlace,
+  player:Math.round(playerMeters),
+  rival:Math.round(rivalMeters)
+ });
+ $('roundResultTitle').textContent='🏁 ROUND '+round+' RESULT';
+ $('myRoundDistance').textContent=Math.round(playerMeters)+'m';
+ $('rivalRoundDistance').textContent=Math.round(rivalMeters)+'m';
+ $('roundPlace').textContent=won?'1위 🏆':'2위';
+ $('roundWinner').textContent=won?'🏆 이번 라운드 우승!':'🚙 이번 라운드는 라이벌 승리!';
+ $('roundScoreMessage').textContent='이번 라운드 획득 점수: '+roundScore+'점 (레이스 순위 보너스 '+bonus+'점 포함)';
+ $('nextRoundButton').textContent=round===3?'최종 결과 확인 →':'다음 라운드 →';
+ showOnly('roundResult');
+}
+function goNextRound(){
+ if(round<3){startRound(round+1);return}
+ showFinal();
+}
+function showFinal(){
+ finished=true;
+ pauseRace();
+ showOnly('finish');
+ let mine=score,opponent=rivalScore;
+ let won=mine>=opponent;
+ $('finishMessage').textContent=won?'🏆 축하해! 총점 우승을 차지했어!':'🚙 아쉽지만 라이벌이 총점에서 앞섰어!';
+ $('finalScore').textContent=mine;
+ $('rivalFinalScore').textContent=opponent;
+ $('finalPlace').textContent=won?'1위':'2위';
+ $('finalExplanation').textContent='각 라운드의 문제 점수와 라운드 순위 보너스를 합산해 최종 순위를 결정했어.';
+ $('resultTable').innerHTML='';
+ roundResults.forEach(r=>{
+  let tr=document.createElement('tr');
+  tr.innerHTML='<td>ROUND '+r.round+'</td><td>'+r.length+'m</td><td>'+r.score+'점</td><td>'+(r.place===1?'1위':'2위')+'</td>';
+  $('resultTable').appendChild(tr);
+ });
+}
+
+const questions=[
+{cat:'미분',q:'f(x)=2x³-3x²+4일 때 f′(x)는?',c:['6x²-6x','2x²-3x','6x³-6x²'],a:0,why:'각 항을 미분하면 6x²-6x야.'},
+{cat:'미분 직접 계산',q:'f(x)=5x²-4x+7일 때 f′(x)를 입력해 줘.',typed:true,a:['10x-4'],why:'5x²은 10x, -4x는 -4, 상수는 0이야.'},
+{cat:'적분',q:'∫6x² dx 는?',c:['2x³+C','6x³+C','3x²+C'],a:0,why:'지수에 1을 더하고 그 수로 나누면 돼.'},
+{cat:'속도',q:'위치 s(t)=t²+3t일 때 t=2에서 순간속도는?',c:['5','7','4'],a:1,why:'v(t)=2t+3이므로 v(2)=7이야.'},
+{cat:'연속',q:'함수가 x=a에서 연속이기 위한 조건은?',c:['좌극한=우극한=함수값','도함수가 반드시 존재','함수값이 0'],a:0,why:'좌극한, 우극한, 함수값이 모두 같아야 해.'},
+{cat:'미분가능',q:'항상 참인 명제는?',c:['연속이면 미분가능','미분가능하면 연속','둘은 무관'],a:1,why:'미분가능하면 반드시 연속이야.'},
+{cat:'최대·최소',q:'f(x)=-(x-2)²+5의 최댓값은?',c:['2','5','-5'],a:1,why:'꼭짓점에서 최댓값 5를 가져.'},
+{cat:'그래프',q:'x=0에서 접선 기울기가 0인 함수는?',c:['y=x²+1','y=2x+1','y=x+3'],a:0,why:'y=x²+1의 도함수는 2x야.'},
+{cat:'수학자',q:'dy/dx 표기법과 관련된 학자는?',c:['뉴턴','라이프니츠','유클리드'],a:1,why:'라이프니츠는 dy/dx 표기법을 발전시켰어.'},
+{cat:'적분 직접 계산',q:'∫4x³ dx 를 입력해 줘.',typed:true,a:['x^4+c','x⁴+c'],why:'4x³을 적분하면 x⁴+C야.'},
+{cat:'속도 직접 계산',q:'s(t)=3t²일 때 v(t)는?',typed:true,a:['6t'],why:'위치를 시간에 대해 미분하면 6t야.'},
+{cat:'최솟값',q:'f(x)=x²-4x+1의 최솟값은?',c:['-3','-4','1'],a:0,why:'(x-2)²-3으로 바꾸면 최솟값은 -3이야.'}
+];
+let qi=0,qCorrect=0,qLocked=false;
+function beginQuiz(){
+ $('quizArea').classList.remove('hidden');
+ startRaceTimer();
+ renderQ();
+}
+function renderQ(){
+ qLocked=false;
+ let q=questions[qi];
+ $('qProgress').textContent=(qi+1)+' / '+questions.length;
+ $('qCorrect').textContent=qCorrect;
+ $('qCategory').textContent=q.cat;
+ $('qText').textContent=q.q;
+ $('qFeedback').textContent='';
+ $('nextQ').classList.add('hidden');
+ $('qChoices').innerHTML='';
+ $('qInputArea').classList.toggle('hidden',!q.typed);
+ if(q.typed)$('qInput').value='';
+ else q.c.forEach((v,i)=>{
+  let b=document.createElement('button');
+  b.className='choice';b.textContent=v;
+  b.onclick=()=>answerQ(i);
+  $('qChoices').appendChild(b);
+ });
+}
+function answerQ(i){
+ if(qLocked)return;qLocked=true;
+ let q=questions[qi];
+ if(i===q.a){
+  qCorrect++;reward();
+  $('qFeedback').textContent='⭕ 정답! +100점 · 부스터 +25%. '+q.why;
+ }else{
+  wrongAnswer();
+  $('qFeedback').textContent='❌ 오답! '+q.why;
+ }
+ $('nextQ').classList.remove('hidden');
+}
+function submitTyped(){
+ if(qLocked)return;
+ let q=questions[qi],v=$('qInput').value.toLowerCase().replace(/\s/g,'');
+ let ok=q.a.some(x=>x.toLowerCase().replace(/\s/g,'')===v);
+ qLocked=true;
+ if(ok){qCorrect++;reward();$('qFeedback').textContent='⭕ 정답! '+q.why}
+ else{wrongAnswer();$('qFeedback').textContent='❌ 오답! '+q.why}
+ $('nextQ').classList.remove('hidden');
+}
+function nextQuestion(){
+ qi++;
+ if(qi<questions.length){renderQ();return}
+ $('qText').textContent='ROUND 1 문제 완료! 정답 '+qCorrect+' / '+questions.length;
+ $('qChoices').innerHTML='';
+ $('qInputArea').classList.add('hidden');
+ $('nextQ').classList.add('hidden');
+ reward(100,20);
+ completeRound();
+}
+
+const sandwichTasks=[
+{
+ title:'MISSION 2-1 · 정리의 핵심 조건',
+ q:'샌드위치 정리를 적용하려면 x가 a에 가까워질 때 아래쪽 함수와 위쪽 함수는 어떤 관계를 가져야 할까?',
+ c:['두 함수의 극한이 서로 달라야 한다','두 함수의 극한이 같은 값으로 수렴해야 한다','두 함수 모두 항상 0이어야 한다'],
+ a:1,
+ why:'아래쪽 함수와 위쪽 함수의 극한이 같은 값으로 수렴해야 가운데 함수의 극한도 그 값으로 수렴한다고 결론 내릴 수 있어.'
+},
+{
+ title:'MISSION 2-2 · 극한값 계산',
+ q:'-x²+3 ≤ f(x) ≤ x²+3이고 x가 0에 가까워진다. 샌드위치 정리에 의해 f(x)의 극한은 얼마일까?',
+ typed:true,
+ a:['3'],
+ why:'x가 0에 가까워지면 -x²+3과 x²+3이 모두 3으로 수렴해. 따라서 가운데 함수의 극한도 3이야.'
+},
+{
+ title:'MISSION 2-3 · 함수식 적용',
+ q:'2x+1 ≤ f(x) ≤ 2x+1+(x-2)²이고 x가 2에 가까워진다. f(x)의 극한값을 입력해 줘.',
+ typed:true,
+ a:['5'],
+ why:'x가 2에 가까워지면 아래쪽 함수는 2×2+1=5, 위쪽 함수도 5+(2-2)²=5로 수렴해. 따라서 극한값은 5야.'
+},
+{
+ title:'MISSION 2-4 · 경계 함수 해석',
+ q:'1-x² ≤ f(x) ≤ 1+x²이고 x가 0에 가까워질 때 f(x)의 극한은?',
+ c:['0','1','2'],
+ a:1,
+ why:'아래쪽 함수와 위쪽 함수가 모두 1로 수렴하므로 가운데 함수의 극한도 1이야.'
+},
+{
+ title:'MISSION 2-5 · 심화 적용',
+ q:'3x+1 ≤ f(x) ≤ 3x+1+(x-2)²이고 x가 2에 가까워진다. f(x)의 극한값은?',
+ c:['5','6','7'],
+ a:2,
+ why:'x가 2에 가까워지면 아래쪽 함수는 3×2+1=7이고, 위쪽 함수도 7+(2-2)²=7이야. 따라서 극한값은 7이야.'
+}
+];
+let si=0,sLocked=false,cutCount=0;
+function beginSandwich(){
+ $('sandwichQuiz').classList.remove('hidden');
+ startRaceTimer();
+ renderSandwich();
+}
+function renderSandwich(){
+ sLocked=false;
+ let t=sandwichTasks[si];
+ $('sProgress').textContent=(si+1)+' / 5';
+ $('sTitle').textContent=t.title;
+ $('sQuestion').textContent=t.q;
+ $('sFeedback').textContent='';
+ $('sNext').classList.add('hidden');
+ $('sChoices').innerHTML='';
+ $('sTypedArea').classList.toggle('hidden',!t.typed);
+ if(t.typed)$('sInput').value='';
+ else t.c.forEach((v,i)=>{
+  let b=document.createElement('button');
+  b.className='choice';b.textContent=v;
+  b.onclick=()=>resolveSandwich(i===t.a);
+  $('sChoices').appendChild(b);
+ });
+}
+function resolveSandwich(ok){
+ if(sLocked)return;sLocked=true;
+ let t=sandwichTasks[si];
+ if(ok){reward();$('sFeedback').textContent='⭕ 정답! '+t.why}
+ else{wrongAnswer();$('sFeedback').textContent='❌ 다시 생각해 보자. '+t.why}
+ $('sNext').classList.remove('hidden');
+}
+function submitSandwichTyped(){
+ if(sLocked)return;
+ let v=$('sInput').value.trim();
+ resolveSandwich(sandwichTasks[si].a.includes(v));
+}
+function nextSandwich(){
+ si++;
+ if(si<sandwichTasks.length){renderSandwich();return}
+ $('sandwichQuiz').classList.add('hidden');
+ $('cutArea').classList.remove('hidden');
+ $('cutFeedback').textContent='샌드위치 자르기 활동을 진행해 봐!';
+}
+function cutSandwich(){
+ if(cutCount>=3)return;
+ cutCount++;
+ let line=document.createElement('div');
+ line.className='cutline';
+ line.style.left=(cutCount*25)+'%';
+ $('sandwich').appendChild(line);
+ $('cutCount').textContent='조각 수: '+(cutCount+1)+' / 4';
+ reward(40,12);
+ if(cutCount===3){
+  $('cutFeedback').textContent='성공! 샌드위치를 네 조각으로 나눴어!';
+  setTimeout(()=>completeRound(),900);
+ }
+}
+
+let tangent1Done=false,ti=0,tangentDone=0;
+const tangentValues=[1,2,3,4];
+function showTangentStep(n){
+ ['tangent1','tangent2','tangent3'].forEach(x=>$(x).classList.add('hidden'));
+ $('tangent'+n).classList.remove('hidden');
+ if(n===1)startRaceTimer();
+ if(n===2){ti=0;renderTangent();}
+}
+function answerTangent1(ok){
+ if(tangent1Done)return;
+ if(ok){
+  tangent1Done=true;reward(150,20);
+  $('t1Feedback').textContent='⭕ 정답! f′(2)=2×2=4야.';
+  $('t1Next').classList.remove('hidden');
+ }else{
+  wrongAnswer();
+  $('t1Feedback').textContent='다시 생각해 보자. 도함수는 f′(x)=2x야. x=2를 넣어 봐!';
+ }
+}
+function renderTangent(){
+ let a=tangentValues[ti];
+ $('tangentQuestion').textContent='a='+a+'일 때 접선의 방정식은 무엇일까?';
+ let correct='y = '+(2*a)+'x - '+(a*a);
+ let opts=[correct,'y = '+a+'x - '+(a*a),'y = '+(2*a)+'x + '+(a*a)];
+ let box=$('tangentChoices');box.innerHTML='';
+ opts.forEach((v,i)=>{
+  let b=document.createElement('button');
+  b.className='choice';b.textContent=v;
+  b.onclick=()=>answerTangentValue(i===0);
+  box.appendChild(b);
+ });
+ $('t2Feedback').textContent='';
+ $('t2Next').classList.add('hidden');
+}
+function answerTangentValue(ok){
+ if(!$('t2Next').classList.contains('hidden'))return;
+ document.querySelectorAll('#tangentChoices button').forEach(b=>b.disabled=true);
+ let a=tangentValues[ti];
+ if(ok){
+  tangentDone++;reward(100,15);
+  $('t2Feedback').textContent='⭕ 정답! a='+a+'일 때 접선은 y='+(2*a)+'x-'+(a*a)+'야.';
+ }else{
+  wrongAnswer();
+  $('t2Feedback').textContent='❌ 다시 계산해 보자. 접선 공식 y=2ax-a²에 a값을 넣으면 돼.';
+ }
+ $('t2Next').classList.remove('hidden');
+}
+function nextTangentValue(){
+ ti++;
+ if(ti<tangentValues.length){renderTangent();return}
+ $('t2Feedback').textContent='네 개의 접선 방정식을 모두 구했어!';
+ $('t2Next').classList.add('hidden');
+ pauseRace();
+ showTangentStep(3);
+}
+function drawTangentArtwork(){
+ const c=$('artCanvas'),ctx=c.getContext('2d');
+ const W=c.width,H=c.height;
+ ctx.clearRect(0,0,W,H);
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+ const X=x=>45+(x+5)/10*(W-80);
+ const Y=y=>H-35-(y+10)/45*(H-65);
+ ctx.strokeStyle='#e1e6ed';ctx.lineWidth=1;
+ for(let x=-5;x<=5;x++){
+  ctx.beginPath();ctx.moveTo(X(x),Y(-10));ctx.lineTo(X(x),Y(35));ctx.stroke();
+ }
+ for(let y=-10;y<=35;y+=5){
+  ctx.beginPath();ctx.moveTo(X(-5),Y(y));ctx.lineTo(X(5),Y(y));ctx.stroke();
+ }
+ ctx.strokeStyle='#27384c';ctx.lineWidth=2;
+ ctx.beginPath();
+ ctx.moveTo(X(-5),Y(0));ctx.lineTo(X(5),Y(0));
+ ctx.moveTo(X(0),Y(-10));ctx.lineTo(X(0),Y(35));ctx.stroke();
+ ctx.strokeStyle='#101827';ctx.lineWidth=3;ctx.beginPath();
+ for(let x=-5;x<=5;x+=.05){
+  let y=x*x;
+  if(x===-5)ctx.moveTo(X(x),Y(y));else ctx.lineTo(X(x),Y(y));
+ }
+ ctx.stroke();
+ const colors=['#e14b4b','#e87932','#d4a017','#79a83d','#239b83','#268ac7','#6d68c8','#a65bb5','#d05291'];
+ for(let a=-4;a<=4;a++){
+  ctx.strokeStyle=colors[a+4];ctx.lineWidth=1.7;
+  ctx.beginPath();
+  let y0=2*a*(-5)-a*a,y1=2*a*5-a*a;
+  ctx.moveTo(X(-5),Y(y0));ctx.lineTo(X(5),Y(y1));ctx.stroke();
+  ctx.fillStyle=colors[a+4];
+  ctx.beginPath();ctx.arc(X(a),Y(a*a),3.5,0,Math.PI*2);ctx.fill();
+ }
+ ctx.fillStyle='#172338';ctx.font='15px Arial';
+ ctx.fillText('y = x² + tangent lines',55,22);
+ $('artCaption').textContent='작품 완성! 검은색 포물선과 여러 색의 접선을 관찰해 봐.';
+ $('artFeedback').textContent='관찰 항목을 확인한 뒤 작품 완성 인증을 눌러 줘!';
+}
+function completeArt(){
+ if(!$('artObserved').checked||!$('artCompared').checked){
+  $('artFeedback').textContent='두 관찰 항목을 모두 확인해 줘.';
+  return;
+ }
+ reward(250,20);
+ $('artFeedback').textContent='🎉 스트링아트 작품 완성!';
+ completeRound();
+}
+update();
+</script>
+</body>
+</html>

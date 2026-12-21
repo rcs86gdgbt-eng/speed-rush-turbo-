@@ -19,7 +19,6 @@ button:disabled{opacity:.4}
 .choice{display:block;width:100%;background:#294362;color:white;border:1px solid #526d8d;margin:8px 0;text-align:left}
 .gold{background:#ffd166}
 .green{background:#43dfa0}
-.red{background:#e65b5b;color:white}
 .small{font-size:13px;color:#c0d0e5;line-height:1.7}
 .badge{background:#244b6b;padding:5px 10px;border-radius:20px;font-size:12px}
 .start{text-align:center;min-height:400px;background:radial-gradient(circle at 50% 25%,#174c70,#081326 65%);border:2px solid #42dcff}
@@ -71,7 +70,6 @@ td,th{border:1px solid #45617f;padding:8px;text-align:center}
 <h1>🏎 SPEED RUSH TURBO</h1>
 <p>CALCULUS GRAND PRIX · THINK · SOLVE · CREATE</p>
 </header>
-
 <main>
 <section id="home" class="panel start">
 <span class="badge">THE ULTIMATE CALCULUS CHALLENGE</span>
@@ -97,12 +95,7 @@ td,th{border:1px solid #45617f;padding:8px;text-align:center}
 <div class="stat">BOOST<strong id="boostText">0%</strong></div>
 <div class="stat">ROUND<strong id="roundText">1 / 3</strong></div>
 </div>
-<div class="boost">
-⚡ BOOST
-<div class="bar"><i id="boostFill"></i></div>
-<span id="boostNum">0/100</span>
-<button id="boostBtn" class="gold" onclick="useBoost()" disabled>🚀 BOOST</button>
-</div>
+<div class="boost">⚡ BOOST<div class="bar"><i id="boostFill"></i></div><span id="boostNum">0/100</span><button id="boostBtn" class="gold" onclick="useBoost()" disabled>🚀 BOOST</button></div>
 <div class="stats">
 <div class="stat">MY DISTANCE<strong id="myHud">0m</strong></div>
 <div class="stat">RIVAL DISTANCE<strong id="rivalHud">0m</strong></div>
@@ -120,8 +113,7 @@ td,th{border:1px solid #45617f;padding:8px;text-align:center}
 <button data-steer="left">⬅️ LEFT</button>
 <button data-steer="up" class="gas">⬆️ GAS</button>
 <button data-steer="right">RIGHT ➡️</button>
-<span></span>
-<button data-steer="down">⬇️ BRAKE</button>
+<span></span><button data-steer="down">⬇️ BRAKE</button>
 </div>
 <p class="small" id="status">작은 장애물을 피하고 가로 장애물 관문에서 문제를 풀어!</p>
 </section>
@@ -130,28 +122,21 @@ td,th{border:1px solid #45617f;padding:8px;text-align:center}
 <span class="badge">ROUND 1 · CALCULUS RACE</span>
 <h2>미적분 종합 레이싱</h2>
 <div class="explain">
-<b>① 미분과 순간변화율</b><br>
-미분은 함수의 순간적인 변화율을 구하는 과정이야.
+<b>① 미분과 순간변화율</b><br>미분은 함수의 순간적인 변화율을 구하는 과정이야.
 <div class="math">f(x)=x² → f'(x)=2x</div>
-<b>② 적분과 누적량</b><br>
-적분은 작은 변화량을 누적해 전체량을 구하는 데 활용돼.
+<b>② 적분과 누적량</b><br>적분은 작은 변화량을 누적해 전체량을 구하는 데 활용돼.
 <div class="math">∫2x dx=x²+C</div>
-<b>③ 위치와 속도</b><br>
-위치 함수 s(t)를 미분하면 순간속도 v(t)를 얻을 수 있어.
+<b>③ 위치와 속도</b><br>위치 함수 s(t)를 미분하면 순간속도 v(t)를 얻을 수 있어.
 <div class="math">v(t)=s'(t)</div>
-<b>④ 연속과 미분가능</b><br>
-미분가능한 함수는 반드시 연속이지만, 연속이라고 항상 미분가능한 것은 아니야.
+<b>④ 연속과 미분가능</b><br>미분가능한 함수는 반드시 연속이지만, 연속이라고 항상 미분가능한 것은 아니야.
 </div>
 <div class="history">
 <h3>📚 미적분을 발전시킨 두 학자</h3>
-<b>아이작 뉴턴 (Isaac Newton)</b><br>
-영국의 수학자이자 물리학자로, 물체의 운동과 시간에 따른 변화율을 연구하며 유율법을 발전시켰어. 미적분을 운동과 물리 현상을 설명하는 데 활용했지.
+<b>아이작 뉴턴 (Isaac Newton)</b><br>영국의 수학자이자 물리학자로, 물체의 운동과 시간에 따른 변화율을 연구하며 유율법을 발전시켰어. 미적분을 운동과 물리 현상을 설명하는 데 활용했지.
 <hr>
-<b>고트프리트 빌헬름 라이프니츠 (Gottfried Wilhelm Leibniz)</b><br>
-독일의 수학자이자 철학자로, 미분과 적분을 체계화하고 오늘날 널리 사용하는 \(dy/dx\), \(∫\)와 같은 표기법을 발전시켰어.
+<b>고트프리트 빌헬름 라이프니츠 (Gottfried Wilhelm Leibniz)</b><br>독일의 수학자이자 철학자로, 미분과 적분을 체계화하고 오늘날 널리 사용하는 dy/dx, ∫와 같은 표기법을 발전시켰어.
 <hr>
-<b>두 학자의 의미</b><br>
-뉴턴과 라이프니츠는 서로 다른 방식으로 미적분 발전에 기여했으며, 오늘날 과학과 공학에서 변화율과 누적량을 분석하는 기반이 되었어.
+<b>두 학자의 의미</b><br>뉴턴과 라이프니츠는 서로 다른 방식으로 미적분 발전에 기여했으며, 오늘날 과학과 공학에서 변화율과 누적량을 분석하는 기반이 되었어.
 </div>
 </section>
 
@@ -159,8 +144,7 @@ td,th{border:1px solid #45617f;padding:8px;text-align:center}
 <span class="badge">ROUND 2 · KITCHEN BATTLE</span>
 <h2>🥪 샌드위치 정리 대결</h2>
 <div class="explain">
-<b>샌드위치 정리란?</b><br>
-함수 f(x)가 두 함수 g(x), h(x) 사이에 있고, 양쪽 함수가 같은 값으로 수렴한다면 가운데 함수도 같은 값으로 수렴한다는 정리야.
+<b>샌드위치 정리란?</b><br>함수 f(x)가 두 함수 g(x), h(x) 사이에 있고, 양쪽 함수가 같은 값으로 수렴한다면 가운데 함수도 같은 값으로 수렴한다는 정리야.
 <div class="math">g(x) ≤ f(x) ≤ h(x)</div>
 <b>대표 예제</b>
 <div class="math">-x² ≤ x²sin(1/x) ≤ x²</div>
@@ -170,7 +154,7 @@ sin의 값은 -1과 1 사이이므로 위 부등식이 성립해. x가 0으로 �
 <h3>📚 수학적 배경</h3>
 샌드위치 정리는 함수의 극한을 엄밀하게 이해하는 데 중요한 도구야. 코시와 바이어슈트라스 등이 발전시킨 극한의 엄밀한 정의와 해석학의 발전 속에서 이 정리의 논리적 기반도 정교해졌어.
 </div>
-<div class="small">이번 라운드는 도로 레이싱이 아니야. 주방에서 라이벌과 함께 문제를 풀고 샌드위치를 자르는 대결을 진행해!</div>
+<p class="small">주방에서 라이벌과 함께 문제를 풀고 샌드위치를 자르는 대결을 진행해!</p>
 </section>
 
 <section id="r3" class="panel hidden">
@@ -178,33 +162,20 @@ sin의 값은 -1과 1 사이이므로 위 부등식이 성립해. x가 0으로 �
 <h2>🎨 나만의 접선 스트링아트</h2>
 <div class="explain">
 <b>함수와 접선의 개념</b><br>
-함수 \(f(x)=x²\)의 도함수는 \(f'(x)=2x\)야. x=a인 지점에서 접선의 기울기는 2a가 돼.
+함수 f(x)=x²의 도함수는 f'(x)=2x야. x=a인 지점에서 접선의 기울기는 2a가 돼.
 <div class="math">y=2ax-a²</div>
 a에 어떤 값을 넣느냐에 따라 접선의 기울기와 위치가 달라져. 여러 접선을 그리면 곡선 형태의 스트링아트를 만들 수 있어.
 </div>
-<div class="history">
-<b>이번 미션</b><br>
-1부터 9까지 중에서 직접 숫자를 골라. 선택한 숫자마다 접선 하나가 추가돼. 적어도 5개의 접선으로 나만의 작품을 완성해야 해.
-</div>
+<div class="history"><b>이번 미션</b><br>1부터 9까지 중에서 직접 숫자를 골라. 선택한 숫자마다 접선 하나가 추가돼. 적어도 5개의 접선으로 나만의 작품을 완성해야 해.</div>
 <div class="a-grid" id="aGrid"></div>
 <p id="aInfo">선택: 0 / 5 이상</p>
 <button id="drawArtBtn" class="gold" onclick="drawArt()" disabled>나의 스트링아트 그리기</button>
 <div id="artBox" class="hidden">
-<div class="artwrap">
-<canvas id="art" width="640" height="430"></canvas>
-</div>
+<div class="artwrap"><canvas id="art" width="640" height="430"></canvas></div>
 <div id="equations" class="explain"></div>
 <div class="versus">
-<div class="player-card">
-<div class="big">🎨</div>
-<b>나의 작품</b>
-<strong id="myLines">0개</strong>
-</div>
-<div class="player-card">
-<div class="big">🖌️</div>
-<b>라이벌 작품</b>
-<strong id="rivalLines">0개</strong>
-</div>
+<div class="player-card"><div class="big">🎨</div><b>나의 작품</b><strong id="myLines">0개</strong></div>
+<div class="player-card"><div class="big">🖌️</div><b>라이벌 작품</b><strong id="rivalLines">0개</strong></div>
 </div>
 <button class="green" onclick="finishArt()">작품 완성 · 승부 확인</button>
 </div>
@@ -215,16 +186,8 @@ a에 어떤 값을 넣느냐에 따라 접선의 기울기와 위치가 달라�
 <span class="badge">ROUND 2 · KITCHEN BATTLE</span>
 <h2>🍳 샌드위치 만들기 대결</h2>
 <div class="versus">
-<div class="player-card">
-<div class="big">👩‍🍳</div>
-<b>나</b>
-<strong id="kMy">문제 0 / 4</strong>
-</div>
-<div class="player-card">
-<div class="big">🧑‍🍳</div>
-<b>라이벌</b>
-<strong id="kRival">문제 0 / 4</strong>
-</div>
+<div class="player-card"><div class="big">👩‍🍳</div><b>나</b><strong id="kMy">문제 0 / 4</strong></div>
+<div class="player-card"><div class="big">🧑‍🍳</div><b>라이벌</b><strong id="kRival">문제 0 / 4</strong></div>
 </div>
 <div class="kitchen-board">
 <div style="font-size:36px;text-align:center">🥬 🍅 🧀 🥪</div>
@@ -237,7 +200,7 @@ a에 어떤 값을 넣느냐에 따라 접선의 기울기와 위치가 달라�
 <div class="stat">MY TIME<strong id="kMyTime">0.0s</strong></div>
 <div class="stat">RIVAL TIME<strong id="kRivalTime">0.0s</strong></div>
 </div>
-<p class="small">네가 문제를 푸는 동안 라이벌도 문제를 진행해. 문제 네 개를 모두 풀면 절단 미션으로 넘어가!</p>
+<p class="small">문제 네 개를 모두 풀면 절단 미션으로 넘어가!</p>
 </div>
 </section>
 
@@ -247,23 +210,10 @@ a에 어떤 값을 넣느냐에 따라 접선의 기울기와 위치가 달라�
 <h2>🔪 정밀 샌드위치 절단 대결</h2>
 <p>목표선에 칼을 맞춰 샌드위치를 잘라 봐!</p>
 <div class="versus">
-<div class="player-card">
-<div class="big">🥪</div>
-<b>나</b>
-<strong id="cutMy">0 / 5</strong>
+<div class="player-card"><div class="big">🥪</div><b>나</b><strong id="cutMy">0 / 5</strong></div>
+<div class="player-card"><div class="big">🥪</div><b>라이벌</b><strong id="cutRival">0 / 5</strong></div>
 </div>
-<div class="player-card">
-<div class="big">🥪</div>
-<b>라이벌</b>
-<strong id="cutRival">0 / 5</strong>
-</div>
-</div>
-<div class="kitchen-board">
-<div class="sandwich">
-<i class="mark" id="target" style="left:22%"></i>
-<i class="mark" id="knife" style="left:10%;background:#42dcff;width:5px"></i>
-</div>
-</div>
+<div class="kitchen-board"><div class="sandwich"><i class="mark" id="target" style="left:22%"></i><i class="mark" id="knife" style="left:10%;background:#42dcff;width:5px"></i></div></div>
 <div class="stats">
 <div class="stat">MY CUT<strong id="cutN">0 / 5</strong></div>
 <div class="stat">PRECISION<strong id="precision">100%</strong></div>
@@ -336,12 +286,12 @@ let player=0,rival=0,charge=0,speed=0,lane=1,hits=0,rivalHits=0;
 let running=false,raf=0,lastTime=0,offset=0,scenery=0,frame=0;
 let smallObs=[],smallWait=1.1,boostTime=0,steer="";
 let wallActive=false,wallY=-100,gateBusy=false,nextGateAt=0,gateIndex=0;
-let gateQuestion=null,round1Done=0,ended=false;
+let gateQuestion=null,ended=false;
 let rivalLane=0,rivalLaneTarget=0,rivalLaneX=0,rivalChangeWait=0;
+let rivalSpeed=0,rivalSlow=0,rivalFlash=0;
 let kitchenIndex=0,kMyStart=0,kRivalStart=0,kMyTime=0,kRivalTime=0;
-let rivalQuestionTimer=0,cutN=0,cutErrors=0,knifeX=10,targetX=22,cutStart=0,cutClock=null,cutRivalN=0,cutRivalTimer=0,cutFinished=false;
-let selectedA=[],artStarted=false,artStart=0,artRivalTime=0,artClock=null;
-let results=[];
+let kitchenInterval=null,cutN=0,cutErrors=0,knifeX=10,targetX=22,cutStart=0,cutClock=null,cutRivalN=0,cutRivalTimer=0,cutFinished=false;
+let selectedA=[],artStarted=false,artStart=0,artRivalTime=0,results=[];
 const road=$("road"),ctx=road.getContext("2d");
 
 const r1Questions=[
@@ -353,14 +303,12 @@ const r1Questions=[
 {cat:"미분가능",q:"항상 참인 명제는?",c:["연속이면 미분가능","미분가능하면 연속","둘은 항상 무관"],a:1,why:"미분가능하면 반드시 연속이야."},
 {cat:"미적분 학자",q:"미분·적분 표기법 dy/dx와 ∫의 발전에 크게 기여한 학자는?",c:["뉴턴","라이프니츠","피타고라스"],a:1,why:"라이프니츠는 dy/dx와 적분 기호 ∫ 등 오늘날 널리 쓰이는 표기법을 발전시켰어. 뉴턴은 운동과 변화율을 연구하며 유율법을 발전시켰지."}
 ];
-
 const r2Questions=[
 {cat:"샌드위치 정리",q:"샌드위치 정리에서 양쪽 함수의 극한은?",c:["서로 달라야 해","같은 값이어야 해","둘 다 무조건 0"],a:1,why:"양쪽 함수가 같은 값으로 수렴해야 해."},
 {cat:"극한 계산",q:"-x²+3 ≤ f(x) ≤ x²+3일 때 x→0에서 f(x)의 극한은?",c:["0","3","6"],a:1,why:"양쪽 함수가 모두 3으로 수렴해."},
 {cat:"함수 적용",q:"2x+1 ≤ f(x) ≤ 2x+1+(x-2)²일 때 x→2에서 극한은?",c:["3","4","5"],a:2,why:"양쪽 함수가 모두 5로 수렴해."},
 {cat:"정리 적용",q:"1-x² ≤ f(x) ≤ 1+x²일 때 x→0에서 극한은?",c:["0","1","2"],a:1,why:"양쪽 함수가 모두 1로 수렴해."}
 ];
-
 const lessons={
 1:{title:"ROUND 1 · 미적분 개념 학습",content:$("r1").querySelector(".explain").innerHTML+$("r1").querySelector(".history").innerHTML},
 2:{title:"ROUND 2 · 샌드위치 정리 개념 학습",content:$("r2").querySelector(".explain").innerHTML+$("r2").querySelector(".history").innerHTML},
@@ -368,11 +316,8 @@ const lessons={
 };
 
 function pick(n,b){
-chosen=n;
-document.querySelectorAll(".carpick").forEach(x=>x.classList.remove("sel"));
-b.classList.add("sel");
-$("chosen").textContent="선택한 자동차: "+icons[n];
-$("start").disabled=false;
+chosen=n;document.querySelectorAll(".carpick").forEach(x=>x.classList.remove("sel"));
+b.classList.add("sel");$("chosen").textContent="선택한 자동차: "+icons[n];$("start").disabled=false;
 }
 function show(id){
 ["home","r1","r2","r3","result","final","kitchenPanel","cutPanel"].forEach(x=>$(x).classList.add("hidden"));
@@ -381,68 +326,43 @@ $("racePanel").classList.toggle("hidden",id!=="r1");
 }
 function beginGame(){if(chosen>=0)startRound(1)}
 function startRound(n){
-stopRace();
+stopRace();clearInterval(cutClock);clearInterval(kitchenInterval);
 round=n;roundScore=0;ended=false;charge=0;hits=0;rivalHits=0;
-player=0;rival=0;speed=0;smallObs=[];wallActive=false;gateBusy=false;
-gateIndex=0;round1Done=0;boostTime=0;frame=0;offset=0;scenery=0;
-if(n===1){
-show("r1");
-$("racePanel").classList.remove("hidden");
-$("myHud").textContent="0m";$("rivalHud").textContent="0m";
-}else if(n===2){
-show("r2");
-$("racePanel").classList.add("hidden");
-kitchenIndex=0;kMyTime=0;kRivalTime=0;
-$("kMy").textContent="문제 0 / 4";$("kRival").textContent="문제 0 / 4";
-}else{
-show("r3");
-$("racePanel").classList.add("hidden");
-setupA();
-}
+player=0;rival=0;speed=0;rivalSpeed=0;rivalSlow=0;rivalFlash=0;
+smallObs=[];wallActive=false;gateBusy=false;gateIndex=0;boostTime=0;frame=0;offset=0;scenery=0;
+if(n===1){show("r1");$("racePanel").classList.remove("hidden")}
+else if(n===2){show("r2");$("racePanel").classList.add("hidden");kitchenIndex=0;kMyTime=0;kRivalTime=0}
+else{show("r3");$("racePanel").classList.add("hidden");setupA()}
 showLearning();
 }
 function showLearning(){
-stopRace();
-$("learnTitle").textContent=lessons[round].title;
-$("learnContent").innerHTML=lessons[round].content;
-$("learn").classList.remove("hidden");
+stopRace();$("learnTitle").textContent=lessons[round].title;
+$("learnContent").innerHTML=lessons[round].content;$("learn").classList.remove("hidden");
 }
 function startRaceAfterLesson(){
 $("learn").classList.add("hidden");
 if(round===1){
 show("r1");$("racePanel").classList.remove("hidden");
-nextGateAt=performance.now()+7000;
-$("status").textContent="출발! 7개의 관문 문제에 도전해!";
-runRace();
-}else if(round===2){
-show("kitchenPanel");
-startKitchen();
-}else{
-show("r3");
-$("artBox").classList.add("hidden");
-}
+nextGateAt=performance.now()+7000;$("status").textContent="출발! 7개의 관문 문제에 도전해!";runRace();
+}else if(round===2){show("kitchenPanel");startKitchen()}
+else{show("r3");$("artBox").classList.add("hidden")}
 }
 function stopRace(){
-running=false;
-if(raf)cancelAnimationFrame(raf);
-raf=0;
+running=false;if(raf)cancelAnimationFrame(raf);raf=0;
 }
 function runRace(){
 if(running||ended)return;
-running=true;lastTime=performance.now();
-raf=requestAnimationFrame(tick);
+running=true;lastTime=performance.now();raf=requestAnimationFrame(tick);
 }
 function tick(now){
 if(!running||ended)return;
-let dt=Math.min(.04,(now-lastTime)/1000);
-lastTime=now;frame++;
+let dt=Math.min(.04,(now-lastTime)/1000);lastTime=now;frame++;
 if(steer==="up")speed=Math.min(31,speed+dt*25);
 else if(steer==="down")speed=Math.max(7,speed-dt*28);
 else speed+=(19-speed)*dt*.7;
-if(boostTime>0){boostTime-=dt;speed=Math.min(40,speed+dt*22)}
+if(boostTime>0){boostTime=Math.max(0,boostTime-dt);speed=Math.min(40,speed+dt*22)}
 let flow=speed*dt*42;
-offset=(offset+flow)%100;
-scenery=(scenery+flow*.65)%180;
+offset=(offset+flow)%100;scenery=(scenery+flow*.65)%180;
 smallWait-=dt;
 if(smallWait<=0&&!wallActive){
 smallObs.push({lane:Math.floor(Math.random()*3),y:-55,kind:Math.random()<.5?"🛢️":"🚧",playerHit:false,rivalHit:false});
@@ -455,30 +375,37 @@ o.playerHit=true;hits++;speed=Math.max(8,speed-5);
 $("status").textContent="💥 장애물 충돌! 속도가 줄었어.";
 }
 if(o.lane===rivalLaneTarget&&!o.rivalHit&&o.y>500&&o.y<610){
-o.rivalHit=true;rivalHits++;rivalSpeedPenalty();
+o.rivalHit=true;rivalHits++;rivalSlow=2.5;rivalFlash=.6;
+rivalSpeed=Math.max(7,rivalSpeed-5);
 }
 });
 smallObs=smallObs.filter(o=>o.y<760);
 
-// 라이벌은 장애물을 모두 피하지 않음. 안전하지 않으면 충돌하도록 판단
+// 라이벌의 느린 속도와 부드러운 속도 변화
+let rivalDesired=14.5+Math.sin(frame/220)*.6;
+if(rivalSlow>0){
+rivalSlow=Math.max(0,rivalSlow-dt);
+rivalDesired-=3.5;
+}
+rivalSpeed+=(rivalDesired-rivalSpeed)*Math.min(1,dt*.55);
+rivalSpeed=Math.max(8.5,Math.min(16,rivalSpeed));
+
+// 라이벌은 장애물 앞에서 가끔 차선을 피하지만 완벽하게 피하지는 않아
 rivalChangeWait=Math.max(0,rivalChangeWait-dt);
-let rivalThreat=smallObs.find(o=>o.lane===rivalLaneTarget&&!o.rivalHit&&o.y>250&&o.y<520);
-if(rivalThreat&&rivalChangeWait<=0){
-if(Math.random()<.68){
-let candidates=[0,1,2].filter(l=>l!==rivalLaneTarget&&!smallObs.some(o=>o.lane===l&&o.y>260&&o.y<520));
+let threat=smallObs.find(o=>o.lane===rivalLaneTarget&&!o.rivalHit&&o.y>250&&o.y<520);
+if(threat&&rivalChangeWait<=0){
+if(Math.random()<.48){
+let candidates=[0,1,2].filter(l=>l!==rivalLaneTarget&&!smallObs.some(o=>o.lane===l&&o.y>280&&o.y<520));
 if(candidates.length)rivalLaneTarget=candidates[Math.floor(Math.random()*candidates.length)];
 }
-rivalChangeWait=2.6;
+rivalChangeWait=2.8;
 }
-rivalLaneX+=(rivalLaneTarget-rivalLaneX)*Math.min(1,dt*2.5);
+rivalLaneX+=(rivalLaneTarget-rivalLaneX)*Math.min(1,dt*2.2);
 rivalLane=Math.round(rivalLaneX);
-rival+=Math.max(8,(18+Math.sin(frame/180)*1.2-(rivalHits?Math.min(3,rivalHits*.4):0)))*dt*.9;
+rival+=rivalSpeed*dt*.9;
 player+=speed*dt*.9;
-let targetX=60+lane*160+80;
-let rivalX=60+rivalLaneX*160+80;
-let diff=rival-player;
-let rivalY=Math.max(90,Math.min(655,580-diff*1.1));
 
+// 가로 관문
 if(!wallActive&&!gateBusy&&now>=nextGateAt&&gateIndex<7&&player<500){
 wallActive=true;wallY=-100;gateBusy=true;
 $("status").textContent="🚧 전방 가로 장애물! 관문 문제!";
@@ -489,26 +416,17 @@ if(wallY>=480){
 wallY=480;stopRace();drawRoad();showR1Question();return;
 }
 }
-drawRoad();
-updateRace();
-if(player>=500){
-player=500;
-if(gateIndex<7){
-wallActive=true;wallY=480;stopRace();drawRoad();showR1Question();return;
-}
-finishRound1();return;
-}
+drawRoad();updateRace();
+if(player>=500&&gateIndex>=7){player=500;finishRound1();return}
 raf=requestAnimationFrame(tick);
 }
-let rivalSpeedPenaltyValue=0;
-function rivalSpeedPenalty(){rivalSpeedPenaltyValue=Math.min(5,rivalSpeedPenaltyValue+1);rival=Math.max(0,rival-3)}
+
 function drawRoad(){
 ctx.clearRect(0,0,600,700);
 ctx.fillStyle="#17492c";ctx.fillRect(0,0,600,700);
 for(let y=-100;y<800;y+=180){
 let yy=(y+scenery)%900;
-ctx.fillStyle="#2e7544";
-ctx.fillRect(12,yy,25,38);ctx.fillRect(555,yy,25,38);
+ctx.fillStyle="#2e7544";ctx.fillRect(12,yy,25,38);ctx.fillRect(555,yy,25,38);
 ctx.fillStyle="#367e4a";ctx.fillRect(25,yy+60,15,30);ctx.fillRect(550,yy+60,15,30);
 }
 ctx.fillStyle="#303a46";ctx.fillRect(60,0,480,700);
@@ -517,12 +435,46 @@ ctx.strokeStyle="#eee";ctx.lineWidth=5;ctx.setLineDash([38,28]);ctx.lineDashOffs
 for(let i=1;i<=2;i++){ctx.beginPath();ctx.moveTo(60+i*160,0);ctx.lineTo(60+i*160,700);ctx.stroke()}
 ctx.setLineDash([]);
 smallObs.forEach(o=>{ctx.font="42px Arial";ctx.textAlign="center";ctx.fillText(o.kind,60+o.lane*160+80,o.y)});
+
+// 거리 차이를 더 크게 화면에 반영
 let diff=rival-player;
-let ry=Math.max(90,Math.min(655,580-diff*1.1));
-let rs=Math.max(27,Math.min(54,54-Math.abs(diff)*.05));
-ctx.textAlign="center";ctx.font=rs+"px Arial";
-ctx.fillText("🏎️",60+rivalLaneX*160+80,ry);
-ctx.fillStyle="#ffdf74";ctx.font="bold 13px Arial";ctx.fillText("RIVAL",60+rivalLaneX*160+80,ry-rs*.8);
+let rivalY=580-diff*2.0;
+rivalY=Math.max(105,Math.min(660,rivalY));
+let rivalSize=Math.max(24,Math.min(58,55-Math.abs(diff)*.07));
+let rivalX=60+rivalLaneX*160+80;
+
+// 라이벌이 뒤처질 때 후퇴 효과
+if(diff < -8){
+ctx.save();
+ctx.globalAlpha=Math.min(.9,Math.abs(diff)/100);
+ctx.strokeStyle="#ffbd59";
+ctx.lineWidth=3;
+for(let j=0;j<4;j++){
+let trailY=rivalY-15-j*12;
+ctx.beginPath();ctx.moveTo(rivalX-18,trailY);ctx.lineTo(rivalX-18,trailY-15);ctx.stroke();
+ctx.beginPath();ctx.moveTo(rivalX+18,trailY);ctx.lineTo(rivalX+18,trailY-15);ctx.stroke();
+}
+ctx.restore();
+ctx.fillStyle="#ffbd59";
+ctx.font="bold 16px Arial";
+ctx.textAlign="center";
+ctx.fillText("⬇ BACK",rivalX,rivalY-rivalSize-15);
+}
+
+// 라이벌이 앞서면 멀리 보이도록 표시
+if(diff>8){
+ctx.fillStyle="#8ceaff";
+ctx.font="bold 14px Arial";
+ctx.textAlign="center";
+ctx.fillText("AHEAD",rivalX,rivalY-rivalSize-12);
+}
+ctx.textAlign="center";
+ctx.font=rivalSize+"px Arial";
+ctx.fillText("🏎️",rivalX,rivalY);
+ctx.fillStyle="#ffdf74";ctx.font="bold 13px Arial";
+ctx.fillText("RIVAL",rivalX,rivalY-rivalSize*.8);
+
+// 내 차
 if(speed>23){
 ctx.strokeStyle="rgba(220,245,255,.65)";ctx.lineWidth=2;
 for(let i=0;i<14;i++){
@@ -534,13 +486,17 @@ ctx.beginPath();ctx.moveTo(580,y);ctx.lineTo(535,y+30);ctx.stroke();
 if(boostTime>0){
 ctx.strokeStyle="#ffcf42";ctx.lineWidth=5;
 ctx.beginPath();ctx.arc(60+lane*160+80,570,52+Math.sin(frame)*5,0,7);ctx.stroke();
+ctx.fillStyle="#ff9b35";
+ctx.fillRect(60+lane*160+58,610,12,35);
+ctx.fillRect(60+lane*160+90,610,12,35);
 }
 ctx.font="58px Arial";ctx.fillText(icons[chosen],60+lane*160+80,590);
 if(wallActive){
 ctx.fillStyle="#d53d3d";ctx.fillRect(65,wallY,470,65);
 ctx.fillStyle="#fff";ctx.font="bold 23px Arial";ctx.fillText("🚧 BARRIER 🚧",300,wallY+41);
 }
-ctx.fillStyle="#ffd166";ctx.font="bold 16px Arial";ctx.fillText(boostTime>0?"TURBO BOOST!":speed>23?"HIGH SPEED!":"RACE",300,28);
+ctx.fillStyle="#ffd166";ctx.font="bold 16px Arial";
+ctx.fillText(boostTime>0?"TURBO BOOST!":speed>23?"HIGH SPEED!":"RACE",300,28);
 }
 function updateRace(){
 $("score").textContent=score;$("rs").textContent=roundScore;
@@ -554,7 +510,8 @@ $("rankHud").textContent=player>=rival?"1위":"2위";
 function useBoost(){
 if(charge<100||!running)return;
 charge=0;boostTime=4.5;
-$("status").textContent="🚀 터보 부스터 발동!";updateRace();
+$("status").textContent="🚀 터보 부스터 발동!";
+updateRace();
 }
 function showR1Question(){
 let q=r1Questions[gateIndex];
@@ -572,14 +529,12 @@ b.onclick=()=>answerR1(i===q.a);$("qChoices").appendChild(b);
 }
 function norm(s){return String(s).toLowerCase().replace(/\s/g,"").replace(/[−–]/g,"-").replace(/²/g,"^2").replace(/³/g,"^3")}
 function typedAnswer(){
-let q=gateQuestion;
-answerR1(q.a.some(x=>norm(x)===norm($("qInput").value)));
+let q=gateQuestion;answerR1(q.a.some(x=>norm(x)===norm($("qInput").value)));
 }
 function answerR1(ok){
 if(!ok){$("qFeedback").textContent="❌ 다시 생각해 봐! "+gateQuestion.why;return}
 score+=100;roundScore+=100;charge=Math.min(100,charge+25);
-gateIndex++;
-$("quiz").classList.add("hidden");
+gateIndex++;$("quiz").classList.add("hidden");
 wallActive=false;wallY=-100;gateBusy=false;
 if(gateIndex>=7){finishRound1();return}
 nextGateAt=performance.now()+7000;
@@ -588,17 +543,14 @@ drawRoad();updateRace();runRace();
 }
 function finishRound1(){
 stopRace();ended=true;
-let my=player>=rival;
-let bonus=my?200:50;score+=bonus;roundScore+=bonus;
-if(my)rivalScore+=50;else rivalScore+=150;
+let my=player>=rival;let bonus=my?200:50;
+score+=bonus;roundScore+=bonus;if(!my)rivalScore+=150;
 showResult(my,"7개의 관문 문제를 모두 통과했어! "+(my?"레이스 우승!":"라이벌이 앞섰어."));
 }
 
 // ROUND 2: 주방 문제 대결
 function startKitchen(){
-show("kitchenPanel");
-kitchenIndex=0;kMyStart=performance.now();kRivalStart=performance.now();
-rivalQuestionTimer=0;
+show("kitchenPanel");kitchenIndex=0;kMyStart=performance.now();kRivalStart=performance.now();
 showKitchenQuestion();
 }
 function showKitchenQuestion(){
@@ -610,18 +562,15 @@ let b=document.createElement("button");b.className="choice";b.textContent=v;
 b.onclick=()=>answerKitchen(i===q.a,q.why);$("kChoices").appendChild(b);
 });
 $("kMy").textContent="문제 "+kitchenIndex+" / 4";
-$("kRival").textContent="문제 "+Math.min(4,Math.floor((performance.now()-kRivalStart)/8500))+" / 4";
 }
-let kitchenInterval=null;
 function answerKitchen(ok,why){
 if(!ok){$("kFeedback").textContent="다시 생각해 봐! "+why;return}
-score+=100;roundScore+=100;
-kitchenIndex++;
+score+=100;roundScore+=100;kitchenIndex++;
 $("kMy").textContent="문제 "+kitchenIndex+" / 4";
-$("kRival").textContent="문제 "+Math.min(4,Math.floor((performance.now()-kRivalStart)/8500))+" / 4";
+$("kRival").textContent="문제 "+Math.min(4,kitchenIndex)+" / 4";
 if(kitchenIndex>=4){
 kMyTime=(performance.now()-kMyStart)/1000;
-clearInterval(kitchenInterval);
+kRivalTime=16+Math.random()*4;
 $("kMyTime").textContent=kMyTime.toFixed(1)+"s";
 $("kRivalTime").textContent=kRivalTime.toFixed(1)+"s";
 $("kFeedback").textContent="문제 4개 완료! 이제 샌드위치를 잘라!";
@@ -629,36 +578,30 @@ setTimeout(startCutting,850);
 }else showKitchenQuestion();
 }
 function startCutting(){
-show("cutPanel");
-cutN=0;cutErrors=0;cutRivalN=0;cutFinished=false;
+show("cutPanel");cutN=0;cutErrors=0;cutRivalN=0;cutFinished=false;
 knifeX=10;targetX=22;cutStart=performance.now();cutRivalTimer=0;
 clearInterval(cutClock);
 cutClock=setInterval(()=>{
 if(cutFinished)return;
 let t=(performance.now()-cutStart)/1000;
 $("cutTime").textContent=t.toFixed(1)+"s";
-$("kMyTime").textContent=t.toFixed(1)+"s";
 cutRivalTimer+=.1;
-if(cutRivalN<5&&cutRivalTimer>4.7+cutRivalN*1.4){
+if(cutRivalN<5&&cutRivalTimer>5.8+cutRivalN*1.8){
 cutRivalN++;$("cutRival").textContent=cutRivalN+" / 5";
 }
-if(cutRivalN>=5&&cutN<5){
-$("cutFeedback").textContent="라이벌이 먼저 완성했어! 더 정확하게 잘라 봐!";
-}
+if(cutRivalN>=5&&cutN<5)$("cutFeedback").textContent="라이벌이 먼저 완성했어! 더 정확하게 잘라 봐!";
 },100);
 updateCut();
 }
 function updateCut(){
 $("target").style.left=targetX+"%";$("knife").style.left=knifeX+"%";
-$("cutN").textContent=cutN+" / 5";
-$("cutMy").textContent=cutN+" / 5";
+$("cutN").textContent=cutN+" / 5";$("cutMy").textContent=cutN+" / 5";
 $("cutRival").textContent=cutRivalN+" / 5";
 $("precision").textContent=Math.max(0,100-cutErrors*15)+"%";
 }
 function moveKnife(d){
 if(cutFinished)return;
-knifeX=Math.max(5,Math.min(95,knifeX+d*2.5));
-updateCut();
+knifeX=Math.max(5,Math.min(95,knifeX+d*2.5));updateCut();
 }
 function cutNow(){
 if(cutFinished)return;
@@ -668,7 +611,7 @@ $("cutFeedback").textContent="✨ 정확하게 잘랐어!";
 if(cutN>=5){
 cutFinished=true;clearInterval(cutClock);
 let elapsed=(performance.now()-cutStart)/1000;
-let rivalElapsed=11.7;
+let rivalElapsed=14.5;
 let myWin=elapsed<rivalElapsed;
 if(myWin){score+=200;roundScore+=200}else rivalScore+=200;
 setTimeout(()=>showResult(myWin,"샌드위치 5회 절단 완료! "+(myWin?"더 빠르게 완성했어!":"라이벌이 먼저 완성했어.")),500);
@@ -701,8 +644,7 @@ function drawArt(){
 if(selectedA.length<5)return;
 artStarted=true;artStart=performance.now();
 $("artBox").classList.remove("hidden");
-let c=$("art"),g=c.getContext("2d");
-let W=c.width,H=c.height;
+let c=$("art"),g=c.getContext("2d"),W=c.width,H=c.height;
 g.fillStyle="#fff";g.fillRect(0,0,W,H);
 const X=x=>40+(x+10)/20*(W-80);
 const Y=y=>H-30-(y+5)/90*(H-60);
@@ -719,11 +661,8 @@ g.strokeStyle=colors[i%colors.length];g.lineWidth=2.5;
 g.beginPath();g.moveTo(X(-10),Y(-20*a-a*a));g.lineTo(X(10),Y(20*a-a*a));g.stroke();
 out+="<span style='color:"+colors[i%colors.length]+"'>●</span> a="+a+" : y = "+(2*a)+"x - "+(a*a)+"<br>";
 });
-$("equations").innerHTML=out;
-$("myLines").textContent=selectedA.length+"개";
-let rivalA=[1,2,3,4,5,6,7,8,9].sort(()=>Math.random()-.5).slice(0,6);
-$("rivalLines").textContent="6개";
-artRivalTime=9+Math.random()*5;
+$("equations").innerHTML=out;$("myLines").textContent=selectedA.length+"개";
+artRivalTime=12+Math.random()*5;$("rivalLines").textContent="6개";
 }
 function finishArt(){
 if(!artStarted)return;
@@ -738,22 +677,17 @@ showResult(myWin,"접선 "+selectedA.length+"개로 작품을 완성했어! "+(m
 function showResult(myWin,msg){
 stopRace();clearInterval(cutClock);clearInterval(kitchenInterval);
 ended=true;
-$("myD").textContent=roundScore;
-$("rivalD").textContent=rivalScore;
+$("myD").textContent=roundScore;$("rivalD").textContent=rivalScore;
 $("place").textContent=myWin?"1위":"2위";
 $("winner").textContent=myWin?"🏆 이번 라운드 우승!":"🚗 라이벌 승리!";
-$("roundMsg").textContent=msg;
-$("resultTitle").textContent="ROUND "+round+" RESULT";
-results.push({r:round,s:roundScore,p:myWin?1:2});
-show("result");
+$("roundMsg").textContent=msg;$("resultTitle").textContent="ROUND "+round+" RESULT";
+results.push({r:round,s:roundScore,p:myWin?1:2});show("result");
 }
 function nextRound(){
-if(round<3){startRound(round+1)}
-else showFinal();
+if(round<3)startRound(round+1);else showFinal();
 }
 function showFinal(){
-show("final");
-let myWin=score>=rivalScore;
+show("final");let myWin=score>=rivalScore;
 $("finalMsg").textContent=myWin?"🏆 GRAND PRIX 우승!":"🚗 라이벌이 총점에서 앞섰어!";
 $("finalScore").textContent=score;$("rivalScore").textContent=rivalScore;
 $("finalPlace").textContent=myWin?"1위":"2위";
@@ -765,8 +699,7 @@ document.querySelectorAll("[data-steer]").forEach(btn=>{
 let dir=btn.dataset.steer;
 const down=e=>{
 e.preventDefault();
-if(dir==="left"||dir==="right")moveLane(dir);
-else steer=dir;
+if(dir==="left"||dir==="right")moveLane(dir);else steer=dir;
 };
 const up=e=>{e.preventDefault();if(steer===dir)steer=""};
 btn.addEventListener("pointerdown",down);

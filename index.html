@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>SPEED RUSH TURBO 6.0</title>
+<title>SPEED RUSH TURBO 7.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#07101f;color:white;font-family:Arial,"Noto Sans KR",sans-serif}
-header{text-align:center;padding:18px;background:linear-gradient(110deg,#101c39,#075477);border-bottom:2px solid #42dcff}
+body{margin:0;background:#07101f;color:#fff;font-family:Arial,"Noto Sans KR",sans-serif}
+header{text-align:center;padding:17px;background:linear-gradient(110deg,#101c39,#075477);border-bottom:2px solid #42dcff}
 header h1{margin:0;color:#42dcff;letter-spacing:2px}
 main{max-width:850px;margin:auto;padding:12px}
 .panel{background:#142440;border:1px solid #345578;border-radius:16px;padding:15px;margin:13px 0}
 .hidden{display:none!important}
 h2{color:#42dcff}
 h3{color:#ffd166}
-button{border:0;border-radius:9px;padding:12px 15px;margin:4px;background:#42dcff;color:#071526;font-weight:bold;touch-action:none;user-select:none;-webkit-user-select:none}
+button{border:0;border-radius:9px;padding:12px 15px;margin:4px;background:#42dcff;color:#071526;font-weight:bold;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 button:disabled{opacity:.4}
-.choice{display:block;width:100%;text-align:center;background:#294362;color:white;border:1px solid #526d8d;margin:8px 0}
+.choice{display:block;width:100%;background:#294362;color:white;border:1px solid #526d8d;margin:8px 0}
 .gold{background:#ffd166}
 .green{background:#43dfa0}
 .small{font-size:13px;color:#c0d0e5;line-height:1.7}
@@ -36,8 +36,8 @@ button:disabled{opacity:.4}
 .drive{position:relative;width:100%;max-width:600px;margin:10px auto;border:2px solid #42dcff;border-radius:12px;overflow:hidden;background:#163b25}
 canvas{display:block;width:100%;height:auto}
 .hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;font-size:12px;text-shadow:1px 2px 3px black;pointer-events:none}
-.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:400px;margin:10px auto}
-.controls button{min-height:52px;margin:0;background:#1e5677;color:white;font-size:16px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:400px;margin:10px auto}
+.controls button{min-height:55px;margin:0;background:#1e5677;color:white;font-size:16px}
 .controls .gas{background:#ffd166;color:#071526}
 .explain{background:#0b2d4b;border-left:4px solid #42dcff;padding:12px;border-radius:9px;line-height:1.8;margin:10px 0}
 .math{text-align:center;font-size:20px;font-weight:bold;margin:12px}
@@ -66,10 +66,10 @@ footer{text-align:center;color:#8299b8;padding:20px}
 <main>
 <section id="home" class="panel start">
 <span class="badge">THE ULTIMATE CALCULUS CHALLENGE</span>
-<div class="hero">SPEED RUSH<br>TURBO 6.0</div>
-<div style="font-size:55px">🏎️ 🚙</div>
+<div class="hero">SPEED RUSH<br>TURBO 7.0</div>
+<div style="font-size:55px">🏎️ 🏎️</div>
 <h2>3 ROUNDS · 1,000 METERS</h2>
-<p>직접 운전하고 미션을 해결해 챔피언에 도전하라!</p>
+<p>라이벌과 같은 출발선에서 시작하는 미적분 레이싱!</p>
 <h3>자동차 선택</h3>
 <div class="cars">
 <button class="carpick" onclick="pick(0,this)"><b>🏎️</b>스포츠카</button>
@@ -95,11 +95,10 @@ footer{text-align:center;color:#8299b8;padding:20px}
 <span id="boostNum">0/100</span>
 <button id="boostBtn" class="gold" onclick="useBoost()" disabled>🚀 BOOST</button>
 </div>
-<h3>YOUR RACE</h3>
 <div class="stats">
 <div class="stat">MY DISTANCE<strong id="myHud">0m</strong></div>
 <div class="stat">RIVAL DISTANCE<strong id="rivalHud">0m</strong></div>
-<div class="stat">RANK<strong id="rankHud">1위</strong></div>
+<div class="stat">RANK<strong id="rankHud">공동 출발</strong></div>
 </div>
 <div class="drive">
 <canvas id="road" width="600" height="700"></canvas>
@@ -116,7 +115,7 @@ footer{text-align:center;color:#8299b8;padding:20px}
 <span></span>
 <button data-steer="down">⬇️ BRAKE</button>
 </div>
-<p class="small" id="status">정답을 맞히면 부스터가 25% 충전돼!</p>
+<p class="small" id="status">장애물 벽이 나타나면 문제를 풀어 통과해! 정답 4개마다 부스터가 충전돼.</p>
 </section>
 
 <section id="r1" class="panel hidden">
@@ -146,7 +145,7 @@ footer{text-align:center;color:#8299b8;padding:20px}
 <p id="aInfo">선택: 0 / 4</p>
 <button id="r3Start" class="gold" onclick="startRound(3)" disabled>선택 완료 · 레이스 출발</button>
 <div id="artBox" class="hidden">
-<h3>나만의 스트링아트</h3>
+<h3>나만의 접선 스트링아트</h3>
 <canvas id="art" width="640" height="430"></canvas>
 <div id="equations" class="explain"></div>
 <button class="green" onclick="missionDone()">작품 완성 · 결과 확인</button>
@@ -180,17 +179,18 @@ footer{text-align:center;color:#8299b8;padding:20px}
 
 <div id="quiz" class="overlay hidden">
 <div class="modal">
-<span class="badge" id="qTag">MISSION</span>
-<h2 id="qCat"></h2>
+<span class="badge" id="qTag">BARRIER CHALLENGE</span>
+<h2>🚧 장애물 벽 등장!</h2>
+<p>문제를 맞혀야 장애물을 통과할 수 있어.</p>
+<h3 id="qCat"></h3>
 <p id="qText"></p>
 <div id="qChoices"></div>
 <div id="qInputBox" class="hidden">
 <input id="qInput" style="width:100%;padding:12px" placeholder="답 입력">
 <button onclick="typedAnswer()">제출</button>
 </div>
-<p class="timer" id="qTimer">남은 시간 18초</p>
 <p id="qFeedback"></p>
-<button id="qNext" class="green hidden" onclick="nextQuestion()">레이스로 복귀 →</button>
+<p class="small">정답을 맞히면 벽이 사라지고 부스터 게이지가 25% 충전돼.</p>
 </div>
 </div>
 
@@ -217,7 +217,7 @@ footer{text-align:center;color:#8299b8;padding:20px}
 </div>
 </div>
 
-<footer>SPEED RUSH TURBO 6.0 · THINK, SOLVE & DRIVE</footer>
+<footer>SPEED RUSH TURBO 7.0 · THINK, SOLVE & DRIVE</footer>
 
 <script>
 const $=id=>document.getElementById(id);
@@ -225,17 +225,20 @@ const icons=["🏎️","🚗","🏁","🚙"];
 const lengths={1:500,2:250,3:250};
 
 let chosen=-1,round=0,score=0,rivalScore=0,roundScore=0;
-let player=0,rival=0,charge=0,speed=5,lane=1,rivalLane=0;
-let hits=0,frame=0,offset=0,obs=[],obsWait=0,hitWait=0,boostFrames=0;
+let player=0,rival=0,charge=0,speed=5,lane=2;
+let hits=0,frame=0,offset=0,wallY=-100,wallActive=false;
+let nextWallFrame=0,wallQuestion=false,wallIndex=0,boostFrames=0;
 let steer="",running=false,raf=0,missionFinished=false,atFinish=false,ended=false;
-let qs=[],qi=0,answered=false,qTimer=null,seconds=18,quizDone=false;
+let qs=[],qi=0,answered=false,quizDone=false;
 let selectedA=[],cutN=0,knifeX=10,targetX=22,cutErrors=0,cutStart=0,cutClock=null;
-let results=[];
+let results=[],rivalLane=0;
+let holdTimer=null,lastMove=0;
 
 const road=$("road");
 const ctx=road.getContext("2d");
 
-const q1=[
+const questions={
+1:[
 {cat:"미분",q:"f(x)=2x³-3x²+4의 도함수는?",c:["6x²-6x","2x²-3x","6x³-6x²"],a:0,why:"각 항을 미분하면 6x²-6x야."},
 {cat:"미분 계산",q:"f(x)=5x²-4x+7의 도함수는?",typed:true,a:["10x-4"],why:"5x²은 10x, -4x는 -4야."},
 {cat:"적분",q:"∫6x² dx는?",c:["2x³+C","6x³+C","3x²+C"],a:0,why:"지수에 1을 더하고 그 수로 나눠."},
@@ -248,22 +251,20 @@ const q1=[
 {cat:"적분 계산",q:"∫4x³ dx는?",typed:true,a:["x^4+c","x⁴+c"],why:"적분하면 x⁴+C야."},
 {cat:"속도 계산",q:"s(t)=3t²일 때 v(t)는?",typed:true,a:["6t"],why:"위치를 미분하면 6t야."},
 {cat:"최솟값",q:"x²-4x+1의 최솟값은?",c:["-3","-4","1"],a:0,why:"(x-2)²-3으로 바꾸면 -3이야."}
-];
-
-const q2=[
+],
+2:[
 {cat:"정리 조건",q:"샌드위치 정리에서 양쪽 함수의 극한은?",c:["서로 달라야 해","같은 값이어야 해","둘 다 항상 0"],a:1,why:"양쪽 함수가 같은 값으로 수렴해야 해."},
 {cat:"극한 계산",q:"-x²+3 ≤ f(x) ≤ x²+3, x→0일 때 극한은?",typed:true,a:["3"],why:"양쪽이 모두 3으로 수렴해."},
 {cat:"함수 적용",q:"2x+1 ≤ f(x) ≤ 2x+1+(x-2)², x→2일 때 극한은?",typed:true,a:["5"],why:"양쪽이 모두 5로 수렴해."},
 {cat:"경계 함수",q:"1-x² ≤ f(x) ≤ 1+x², x→0일 때 극한은?",c:["0","1","2"],a:1,why:"양쪽이 모두 1로 수렴해."},
-{cat:"심화 적용",q:"3x+1 ≤ f(x) ≤ 3x+1+(x-2)², x→2일 때 극한은?",c:["5","6","7"],a:1,why:"양쪽이 모두 7이 아니라 7? 3×2+1=7이므로 정답은 7이야."}
-];
-
-const q3=[
+{cat:"심화 적용",q:"3x+1 ≤ f(x) ≤ 3x+1+(x-2)², x→2일 때 극한은?",c:["5","6","7"],a:2,why:"양쪽이 모두 7로 수렴해."}
+],
+3:[
 {cat:"접선 기울기",q:"f(x)=x²일 때 x=3에서 접선의 기울기는?",c:["3","6","9"],a:1,why:"f'(x)=2x이므로 6이야."},
 {cat:"접선 방정식",q:"a=2일 때 y=2ax-a²는?",c:["y=4x-4","y=2x-4","y=4x+4"],a:0,why:"a=2를 대입하면 y=4x-4야."},
 {cat:"도함수",q:"f(x)=x²의 도함수는?",c:["x","2x","x²"],a:1,why:"거듭제곱 미분법으로 2x야."},
 {cat:"접점",q:"a=4일 때 접점 좌표는?",c:["(4,8)","(4,16)","(8,16)"],a:1,why:"접점은 (a,a²)이야."}
-];
+]};
 
 function pick(n,b){
 chosen=n;
@@ -301,11 +302,8 @@ for(let a=1;a<=9;a++){
 let b=document.createElement("button");
 b.textContent="a = "+a;
 b.onclick=()=>{
-if(selectedA.includes(a)){
-selectedA=selectedA.filter(v=>v!==a);
-}else if(selectedA.length<4){
-selectedA.push(a);
-}
+if(selectedA.includes(a))selectedA=selectedA.filter(v=>v!==a);
+else if(selectedA.length<4)selectedA.push(a);
 b.classList.toggle("sel",selectedA.includes(a));
 $("aInfo").textContent="선택: "+selectedA.length+" / 4 · "+selectedA.slice().sort((x,y)=>x-y).join(", ");
 $("r3Start").disabled=selectedA.length!==4;
@@ -318,20 +316,34 @@ $("r3Start").disabled=true;
 function startRound(n){
 pause();
 round=n;
-player=0;rival=0;roundScore=0;charge=0;
-speed=5;lane=1;rivalLane=0;hits=0;frame=0;offset=0;
-obs=[];obsWait=0;hitWait=0;boostFrames=0;
-missionFinished=false;atFinish=false;ended=false;
-quizDone=false;qi=0;answered=false;
+player=0;
+rival=0;
+roundScore=0;
+speed=5;
+lane=2;
+rivalLane=0;
+hits=0;
+frame=0;
+offset=0;
+wallY=-100;
+wallActive=false;
+wallQuestion=false;
+wallIndex=0;
+nextWallFrame=600;
+boostFrames=0;
+missionFinished=false;
+atFinish=false;
+ended=false;
+quizDone=false;
+qi=0;
 $("artBox").classList.add("hidden");
 $("quiz").classList.add("hidden");
 $("cutOverlay").classList.add("hidden");
 show("r"+n);
-qs=n===1?q1:n===2?q2:q3;
+qs=questions[n];
 draw();
 update();
 run();
-setTimeout(question,1800);
 }
 
 function update(){
@@ -368,11 +380,9 @@ function tick(){
 if(!running||ended)return;
 frame++;
 
-if(steer==="left"&&frame%8===0)lane=Math.max(0,lane-1);
-if(steer==="right"&&frame%8===0)lane=Math.min(2,lane+1);
-if(steer==="up")speed=Math.min(10,speed+.12);
-else if(steer==="down")speed=Math.max(2,speed-.18);
-else speed+=(5-speed)*.008;
+if(steer==="up")speed=Math.min(9,speed+.08);
+else if(steer==="down")speed=Math.max(2.5,speed-.12);
+else speed+=(5-speed)*.006;
 
 if(boostFrames>0){
 boostFrames--;
@@ -380,30 +390,29 @@ speed=Math.min(12,speed+.06);
 }
 
 offset=(offset+speed*2)%66;
-if(hitWait>0)hitWait--;
 
-if(--obsWait<=0){
-obs.push({lane:Math.floor(Math.random()*3),y:-50,type:Math.random()<.5?"🚧":"🛢️"});
-obsWait=75+Math.random()*30;
-}
+// 라이벌도 같은 출발점에서 시작하고 비슷한 속도로 주행
+let rivalSpeed=5.0+Math.sin(frame/170)*.18;
+rival=Math.min(lengths[round],rival+rivalSpeed*.055);
 
-obs.forEach(o=>{
-o.y+=speed*1.25;
-if(hitWait===0&&o.lane===lane&&o.y>520&&o.y<625){
-o.y=800;
-hits++;
-hitWait=35;
-speed=Math.max(2,speed-2.5);
-player=Math.max(0,player-18);
-lane=lane===1?2:1;
-$("status").textContent="💥 충돌! 자동차가 뒤로 밀렸어!";
-}
-});
-obs=obs.filter(o=>o.y<750);
-
-// 라이벌은 별도 속도로 주행
-rival=Math.min(lengths[round],rival+(speed*.047)+(frame%120<60?.018:0));
 player=Math.min(lengths[round],player+speed*.055);
+
+// 장애물 벽은 최소 10초 간격
+if(!wallActive && frame>=nextWallFrame && player<lengths[round]-10){
+wallActive=true;
+wallY=-55;
+$("status").textContent="🚧 장애물 벽이 다가오고 있어! 문제를 풀 준비를 해!";
+}
+
+if(wallActive&&!wallQuestion){
+wallY+=speed*1.45;
+if(wallY>=490){
+wallQuestion=true;
+pause();
+showBarrierQuestion();
+return;
+}
+}
 
 draw();
 if(frame%4===0)update();
@@ -412,10 +421,10 @@ if(player>=lengths[round]){
 player=lengths[round];
 atFinish=true;
 pause();
-$("status").textContent="🏁 결승선 통과! 미션을 완료해!";
 update();
 if(round===3&&quizDone)showArt();
 else if(missionFinished)complete();
+else finishRace();
 return;
 }
 
@@ -452,25 +461,39 @@ ctx.stroke();
 }
 ctx.setLineDash([]);
 
-// 라이벌 자동차: 위쪽에서 내 차와 함께 주행
-let rivalY=155+(rival%35);
-ctx.font="48px Arial";
+// 장애물 벽: 3개 차선을 전부 막는 형태
+if(wallActive){
+ctx.fillStyle="#c43d35";
+ctx.fillRect(65,wallY,470,45);
+ctx.fillStyle="#fff";
+for(let x=70;x<535;x+=35){
+ctx.save();
+ctx.translate(x,wallY+22);
+ctx.rotate(-.5);
+ctx.fillRect(-5,-30,10,60);
+ctx.restore();
+}
+ctx.fillStyle="#fff";
+ctx.font="bold 16px Arial";
+ctx.textAlign="center";
+ctx.fillText("🚧 BARRIER · SOLVE TO PASS",300,wallY-10);
+}
+
+// 라이벌과 내 자동차는 같은 출발선 y=590에서 출발
+// 거리 차이에 따라 라이벌이 조금씩 앞서거나 뒤처져 보임
+let rivalY=590-(rival-player)*.65;
+rivalY=Math.max(430,Math.min(590,rivalY));
+
+ctx.font="53px Arial";
 ctx.textAlign="center";
 ctx.fillText("🏎️",60+rivalLane*160+80,rivalY);
 ctx.fillStyle="#ffdf74";
 ctx.font="bold 13px Arial";
 ctx.fillText("RIVAL",60+rivalLane*160+80,rivalY-42);
 
-// 장애물
-obs.forEach(o=>{
-ctx.font="48px Arial";
-ctx.textAlign="center";
-ctx.fillText(o.type,60+o.lane*160+80,o.y);
-});
-
 // 부스터 불꽃
 if(boostFrames>0){
-for(let i=0;i<15;i++){
+for(let i=0;i<16;i++){
 let x=60+lane*160+80+(Math.random()-.5)*38;
 let y=610+Math.random()*70;
 ctx.fillStyle=["#fff4a3","#ff9c32","#ff4d22"][i%3];
@@ -496,32 +519,16 @@ ctx.font="bold 15px Arial";
 ctx.fillText(boostFrames>0?"TURBO BOOST!":"SPEED RUSH TURBO",300,25);
 }
 
-function useBoost(){
-if(charge<100||!running)return;
-charge=0;
-boostFrames=150;
-$("status").textContent="🚀 TURBO BOOST! 부스터 발동!";
-update();
-}
-
-function question(){
-if(ended||missionFinished)return;
-if(qi>=qs.length){
-afterQuiz();
-return;
-}
-pause();
-answered=false;
-let q=qs[qi];
+function showBarrierQuestion(){
+let list=questions[round];
+let q=list[wallIndex%list.length];
 $("quiz").classList.remove("hidden");
-$("qTag").textContent="ROUND "+round+" · MISSION "+(qi+1)+" / "+qs.length;
+$("qTag").textContent="ROUND "+round+" · BARRIER "+(wallIndex+1);
 $("qCat").textContent=q.cat;
 $("qText").textContent=q.q;
 $("qFeedback").textContent="";
-$("qNext").classList.add("hidden");
 $("qChoices").innerHTML="";
 $("qInputBox").classList.toggle("hidden",!q.typed);
-
 if(q.typed){
 $("qInput").value="";
 }else{
@@ -529,18 +536,10 @@ q.c.forEach((v,i)=>{
 let b=document.createElement("button");
 b.className="choice";
 b.textContent=v;
-b.onclick=()=>answer(i===q.a);
+b.onclick=()=>barrierAnswer(i===q.a,q);
 $("qChoices").appendChild(b);
 });
 }
-seconds=18;
-clearInterval(qTimer);
-$("qTimer").textContent="남은 시간: 18초";
-qTimer=setInterval(()=>{
-seconds--;
-$("qTimer").textContent="남은 시간: "+seconds+"초";
-if(seconds<=0)answer(false,true);
-},1000);
 }
 
 function norm(s){
@@ -548,53 +547,51 @@ return String(s).toLowerCase().replace(/\s/g,"").replace(/⁴/g,"^4").replace(/�
 }
 
 function typedAnswer(){
-let q=qs[qi];
+let q=questions[round][wallIndex%questions[round].length];
 let v=norm($("qInput").value);
-answer(q.a.some(x=>norm(x)===v));
+barrierAnswer(q.a.some(x=>norm(x)===v),q);
 }
 
-function answer(ok,timeout=false){
-if(answered)return;
-answered=true;
-clearInterval(qTimer);
-let q=qs[qi];
+function barrierAnswer(ok,q){
 if(ok){
 score+=100;
 roundScore+=100;
 charge=Math.min(100,charge+25);
-$("qFeedback").textContent="⭕ 정답! "+q.why+" 부스터 +25%";
-}else{
-$("qFeedback").textContent=(timeout?"⏰ 시간 초과! ":"❌ 오답! ")+q.why;
-}
-update();
-$("qNext").classList.remove("hidden");
-}
-
-function nextQuestion(){
-if(!answered)return;
-answered=false;
+wallActive=false;
+wallQuestion=false;
+wallY=-100;
+wallIndex++;
+nextWallFrame=frame+600;
 $("quiz").classList.add("hidden");
-qi++;
-if(qi>=qs.length){
-afterQuiz();
-}else{
+$("status").textContent="⭕ 정답! 장애물 통과 성공! 부스터 +25%";
+update();
 run();
-setTimeout(question,4500);
+}else{
+hits++;
+speed=Math.max(2.5,speed-1);
+$("qFeedback").textContent="❌ 다시 도전해 봐! "+q.why+" 정답을 맞혀야 통과할 수 있어.";
 }
 }
 
-function afterQuiz(){
-if(round===2)cutting();
-else if(round===3){
-quizDone=true;
-if(atFinish)showArt();
+function useBoost(){
+if(charge<100||!running)return;
+charge=0;
+boostFrames=240;
+$("status").textContent="🚀 TURBO BOOST! 속도가 상승했어!";
+update();
+}
+
+function finishRace(){
+if(round===3){
+if(quizDone)showArt();
 else{
 missionFinished=true;
-$("status").textContent="🎨 결승선에 도착하면 스트링아트 미션을 시작해!";
-run();
+$("status").textContent="🎨 결승선 도착! 문제 미션을 마치고 작품을 완성해.";
 }
+}else if(missionFinished){
+complete();
 }else{
-missionDone();
+$("status").textContent="🏁 결승선 도착! 남은 미션을 진행해.";
 }
 }
 
@@ -640,8 +637,6 @@ if(Math.abs(knifeX-targetX)<=5){
 cutN++;
 score+=100;
 roundScore+=100;
-charge=Math.min(100,charge+25);
-$("cutFeedback").textContent="✨ 정확한 절단 성공!";
 if(cutN===4){
 clearInterval(cutClock);
 setTimeout(()=>{
@@ -652,6 +647,7 @@ missionDone();
 targetX=[22,41,62,80][cutN];
 knifeX=10;
 }
+$("cutFeedback").textContent="✨ 정확한 절단 성공!";
 }else{
 cutErrors++;
 $("cutFeedback").textContent="목표선에 조금 더 가깝게 맞춰 봐!";
@@ -660,53 +656,41 @@ showCut();
 update();
 }
 
-function showArt(){
-pause();
-$("artBox").classList.remove("hidden");
-let c=$("art");
-let g=c.getContext("2d");
+function setupArt(){
+let c=$("art"),g=c.getContext("2d");
 let W=c.width,H=c.height;
-g.fillStyle="white";
-g.fillRect(0,0,W,H);
+g.fillStyle="white";g.fillRect(0,0,W,H);
 const X=x=>45+(x+10)/20*(W-90);
 const Y=y=>H-35-(y+5)/90*(H-70);
 g.strokeStyle="#e5e9ef";
-g.lineWidth=1;
 for(let x=-10;x<=10;x++){
-g.beginPath();
-g.moveTo(X(x),Y(-5));
-g.lineTo(X(x),Y(85));
-g.stroke();
+g.beginPath();g.moveTo(X(x),Y(-5));g.lineTo(X(x),Y(85));g.stroke();
 }
-g.strokeStyle="#111";
-g.lineWidth=3;
-g.beginPath();
+g.strokeStyle="#111";g.lineWidth=3;g.beginPath();
 for(let x=-9;x<=9;x+=.05){
 let y=x*x;
-if(x===-9)g.moveTo(X(x),Y(y));
-else g.lineTo(X(x),Y(y));
+if(x===-9)g.moveTo(X(x),Y(y));else g.lineTo(X(x),Y(y));
 }
 g.stroke();
 let colors=["#e14b4b","#e87932","#239b83","#6d68c8"];
 let out="<b>선택한 접선 방정식</b><br>";
 selectedA.forEach((a,i)=>{
-g.strokeStyle=colors[i];
-g.lineWidth=2.5;
-g.beginPath();
+g.strokeStyle=colors[i];g.lineWidth=2.5;g.beginPath();
 g.moveTo(X(-10),Y(-20*a-a*a));
-g.lineTo(X(10),Y(20*a-a*a));
-g.stroke();
-g.fillStyle=colors[i];
-g.beginPath();
-g.arc(X(a),Y(a*a),5,0,7);
-g.fill();
+g.lineTo(X(10),Y(20*a-a*a));g.stroke();
 out+="<span style='color:"+colors[i]+"'>●</span> a="+a+" : y = "+2*a+"x - "+a*a+"<br>";
 });
 $("equations").innerHTML=out;
 }
 
+function showArt(){
+pause();
+$("artBox").classList.remove("hidden");
+setupArt();
+}
+
 function complete(){
-if(ended||!missionFinished||!atFinish)return;
+if(ended)return;
 ended=true;
 pause();
 let win=player>=rival;
@@ -748,44 +732,55 @@ $("table").innerHTML="<tr><th>라운드</th><th>내 점수</th><th>순위</th></
 results.map(r=>"<tr><td>"+r.r+"</td><td>"+r.s+"</td><td>"+r.p+"위</td></tr>").join("");
 }
 
-// 아이패드 터치 버튼: 누르고 있는 동안 계속 조작
+// 아이패드 터치: 누르면 즉시 한 차선 이동.
+// 계속 누르면 일정 시간마다 추가 이동.
 document.querySelectorAll("[data-steer]").forEach(btn=>{
 const dir=btn.dataset.steer;
+let repeat=null;
 btn.addEventListener("pointerdown",e=>{
 e.preventDefault();
-steer=dir;
 try{btn.setPointerCapture(e.pointerId)}catch(err){}
+if(dir==="left"||dir==="right"){
+steer="";
+moveLane(dir);
+clearInterval(repeat);
+repeat=setInterval(()=>moveLane(dir),230);
+}else{
+steer=dir;
+}
 });
 const release=e=>{
 e.preventDefault();
+clearInterval(repeat);
 if(steer===dir)steer="";
 };
 btn.addEventListener("pointerup",release);
 btn.addEventListener("pointercancel",release);
 btn.addEventListener("lostpointercapture",()=>{
+clearInterval(repeat);
 if(steer===dir)steer="";
 });
-btn.addEventListener("contextmenu",e=>e.preventDefault());
 });
 
-// 키보드 조작
+function moveLane(dir){
+if(!running)return;
+if(dir==="left")lane=Math.max(0,lane-1);
+if(dir==="right")lane=Math.min(2,lane+1);
+draw();
+}
+
 document.addEventListener("keydown",e=>{
-if(e.key==="ArrowLeft"){e.preventDefault();steer="left"}
-if(e.key==="ArrowRight"){e.preventDefault();steer="right"}
+if(e.key==="ArrowLeft"){e.preventDefault();moveLane("left")}
+if(e.key==="ArrowRight"){e.preventDefault();moveLane("right")}
 if(e.key==="ArrowUp"){e.preventDefault();steer="up"}
 if(e.key==="ArrowDown"){e.preventDefault();steer="down"}
-if(e.key==="a"||e.key==="A"){
-if(!$("cutOverlay").classList.contains("hidden"))moveKnife(-1);
-}
-if(e.key==="d"||e.key==="D"){
-if(!$("cutOverlay").classList.contains("hidden"))moveKnife(1);
-}
-if(e.key===" "&&!$("cutOverlay").classList.contains("hidden")){
-e.preventDefault();cutNow();
-}
+if((e.key==="a"||e.key==="A")&&!$("cutOverlay").classList.contains("hidden"))moveKnife(-1);
+if((e.key==="d"||e.key==="D")&&!$("cutOverlay").classList.contains("hidden"))moveKnife(1);
+if(e.key===" "&&!$("cutOverlay").classList.contains("hidden")){e.preventDefault();cutNow()}
 });
+
 document.addEventListener("keyup",e=>{
-if(e.key.startsWith("Arrow"))steer="";
+if(e.key==="ArrowUp"||e.key==="ArrowDown")steer="";
 });
 window.addEventListener("blur",()=>steer="");
 

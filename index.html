@@ -58,7 +58,19 @@ canvas{display:block;width:100%;height:auto}
 .player-card{background:#1d3651;border:1px solid #45617f;border-radius:12px;padding:10px;text-align:center}
 .player-card .big{font-size:38px}
 .artwrap{background:white;border-radius:12px;padding:8px}
-#art{width:100%;max-width:640px;background:white;border-radius:9px}
+#art,#rivalArt{width:100%;max-width:640px;border-radius:9px}
+.art-gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:15px}
+.art-card{background:#0b1930;border:1px solid #42658c;border-radius:14px;padding:10px;text-align:center;min-width:0}
+.art-card h3{margin:5px 0 10px;font-size:15px}
+.art-card canvas{width:100%;height:auto;border-radius:10px;background:#081323}
+.art-card .small{font-size:11px}
+.art-title{font-size:20px;font-weight:bold;color:#42dcff;text-align:center;margin:15px 0}
+.art-equations{max-height:230px;overflow:auto}
+.art-equations p{margin:5px 0}
+.art-label{color:#42dcff;font-weight:bold}
+@media(max-width:520px){
+.art-gallery{grid-template-columns:1fr}
+}
 table{width:100%;border-collapse:collapse}
 td,th{border:1px solid #45617f;padding:8px;text-align:center}
 </style>
@@ -185,12 +197,38 @@ a에 어떤 값을 넣느냐에 따라 접선의 기울기와 위치가 달라�
 <div class="a-grid" id="aGrid"></div>
 <p id="aInfo">선택: 0 / 5 이상</p>
 <button id="drawArtBtn" class="gold" onclick="drawArt()" disabled>나의 스트링아트 그리기</button>
+
 <div id="artBox" class="hidden">
-<div class="artwrap"><canvas id="art" width="640" height="430"></canvas></div>
-<div id="equations" class="explain"></div>
+<h3 class="art-title">✨ TANGENT STRING ART GALLERY ✨</h3>
+<p class="small" style="text-align:center">같은 함수에서 출발한 두 사람의 서로 다른 접선 작품을 비교해 봐!</p>
+
+<div class="art-gallery">
+<div class="art-card">
+<h3>🌈 MY MASTERPIECE</h3>
+<canvas id="art" width="640" height="430"></canvas>
+<p class="small">내가 선택한 접선으로 만든 작품</p>
+<strong id="myLines">0개</strong>
+</div>
+<div class="art-card">
+<h3>💎 RIVAL MASTERPIECE</h3>
+<canvas id="rivalArt" width="640" height="430"></canvas>
+<p class="small">라이벌이 선택한 접선으로 만든 작품</p>
+<strong id="rivalLines">0개</strong>
+</div>
+</div>
+
+<div class="explain">
+<b class="art-label">🎨 나의 접선 방정식</b>
+<div id="equations" class="art-equations"></div>
+</div>
+<div class="explain">
+<b class="art-label">🖌️ 라이벌의 접선 방정식</b>
+<div id="rivalEquations" class="art-equations"></div>
+</div>
+
 <div class="versus">
-<div class="player-card"><div class="big">🎨</div><b>나의 작품</b><strong id="myLines">0개</strong></div>
-<div class="player-card"><div class="big">🖌️</div><b>라이벌 작품</b><strong id="rivalLines">0개</strong></div>
+<div class="player-card"><div class="big">🎨</div><b>나의 작품</b><strong id="myLines2">0개</strong></div>
+<div class="player-card"><div class="big">🖌️</div><b>라이벌 작품</b><strong id="rivalLines2">0개</strong></div>
 </div>
 <button class="green" onclick="finishArt()">작품 완성 · 승부 확인</button>
 </div>
@@ -309,6 +347,7 @@ let kitchenIndex=0,kMyStart=0,kRivalStart=0,kMyTime=0,kRivalTime=0;
 let cutN=0,cutErrors=0,knifeX=10,targetX=22,cutStart=0,cutClock=null,cutRivalN=0,cutRivalTimer=0,cutFinished=false;
 let selectedA=[],artStarted=false,artStart=0,artRivalTime=0,results=[];
 let r3QuizIndex=0,r3QuizLocked=false;
+let rivalA=[1,3,4,6,8,9];
 const road=$("road"),ctx=road.getContext("2d");
 
 const r1Questions=[
@@ -327,7 +366,6 @@ const r2Questions=[
 {cat:"정리 적용",q:"1-x² ≤ f(x) ≤ 1+x²일 때 x→0에서 극한은?",c:["0","1","2"],a:1,why:"x가 0으로 다가가면 양쪽 식의 극한은 모두 1이야. 샌드위치 정리에 따라 f(x)의 극한도 1이 돼."}
 ];
 
-// ROUND 3 QUIZ: 4문제를 모두 맞혀야 a값 선택 단계로 이동
 const r3Questions=[
 {cat:"도함수 계산",q:"f(x)=x²일 때 도함수 f'(x)는?",c:["x","2x","x²","2"],a:1,why:"거듭제곱 미분법을 적용하면 x²의 지수 2가 앞으로 내려오고 지수는 1이 돼. 따라서 f'(x)=2x야."},
 {cat:"접선의 기울기",q:"곡선 f(x)=x² 위의 x=3인 점에서 접선의 기울기는?",c:["3","6","9","12"],a:1,why:"접선의 기울기는 해당 지점에서의 도함수 값이야. f'(x)=2x이므로 x=3을 대입하면 2×3=6이야."},
@@ -389,8 +427,6 @@ let dt=Math.min(.04,(now-lastTime)/1000);lastTime=now;frame++;
 if(steer==="up")speed=Math.min(31,speed+dt*25);
 else if(steer==="down")speed=Math.max(7,speed-dt*28);
 else speed+=(19-speed)*dt*.7;
-
-// 부스터 가속도만 완화: 기존 효과와 지속 시간은 그대로 유지
 if(boostTime>0){boostTime=Math.max(0,boostTime-dt);speed=Math.min(34,speed+dt*12)}
 let flow=speed*dt*42;
 offset=(offset+flow)%100;scenery=(scenery+flow*.65)%180;
@@ -410,14 +446,10 @@ o.rivalHit=true;rivalHits++;rivalSlow=2.5;rivalSpeed=Math.max(7,rivalSpeed-5);
 }
 });
 smallObs=smallObs.filter(o=>o.y<760);
-
-// 라이벌 속도를 기존보다 조금 높이고 차선 이동도 유지
 let rivalDesired=16.2+Math.sin(frame/150)*1.0;
 if(rivalSlow>0){rivalSlow=Math.max(0,rivalSlow-dt);rivalDesired-=3.5}
 rivalSpeed+=(rivalDesired-rivalSpeed)*Math.min(1,dt*.8);
 rivalSpeed=Math.max(9,Math.min(18.5,rivalSpeed));
-
-// 라이벌은 장애물 앞에서 가끔 차선을 피하지만 충돌할 수도 있음
 rivalChangeWait=Math.max(0,rivalChangeWait-dt);
 let threat=smallObs.find(o=>o.lane===rivalLaneTarget&&!o.rivalHit&&o.y>250&&o.y<520);
 if(threat&&rivalChangeWait<=0){
@@ -431,8 +463,6 @@ rivalLaneX+=(rivalLaneTarget-rivalLaneX)*Math.min(1,dt*2.2);
 rivalLane=Math.round(rivalLaneX);
 rival+=rivalSpeed*dt*.9;
 player+=speed*dt*.9;
-
-// 500m에 도착해도 7개 관문이 모두 끝날 때까지 관문을 계속 생성
 if(!wallActive&&!gateBusy&&now>=nextGateAt&&gateIndex<7){
 wallActive=true;wallY=-100;gateBusy=true;
 $("status").textContent="🚧 전방 가로 장애물! 관문 문제!";
@@ -444,13 +474,9 @@ wallY=480;stopRace();drawRoad();showR1Question();return;
 }
 }
 drawRoad();updateRace();
-
-if(gateIndex>=7){
-finishRound1();return;
-}
+if(gateIndex>=7){finishRound1();return}
 raf=requestAnimationFrame(tick);
 }
-
 function drawRoad(){
 ctx.clearRect(0,0,600,700);
 ctx.fillStyle="#17492c";ctx.fillRect(0,0,600,700);
@@ -465,8 +491,6 @@ ctx.strokeStyle="#eee";ctx.lineWidth=5;ctx.setLineDash([38,28]);ctx.lineDashOffs
 for(let i=1;i<=2;i++){ctx.beginPath();ctx.moveTo(60+i*160,0);ctx.lineTo(60+i*160,700);ctx.stroke()}
 ctx.setLineDash([]);
 smallObs.forEach(o=>{ctx.font="42px Arial";ctx.textAlign="center";ctx.fillText(o.kind,60+o.lane*160+80,o.y)});
-
-// 거리 차이를 화면에 표현
 let diff=rival-player;
 let rivalY=Math.max(105,Math.min(660,580-diff*2));
 let rivalSize=Math.max(24,Math.min(58,55-Math.abs(diff)*.07));
@@ -486,7 +510,6 @@ ctx.fillText("AHEAD",rivalX,rivalY-rivalSize-12);
 }
 ctx.textAlign="center";ctx.font=rivalSize+"px Arial";ctx.fillText("🏎️",rivalX,rivalY);
 ctx.fillStyle="#ffdf74";ctx.font="bold 13px Arial";ctx.fillText("RIVAL",rivalX,rivalY-rivalSize*.8);
-
 if(speed>23){
 ctx.strokeStyle="rgba(220,245,255,.65)";ctx.lineWidth=2;
 for(let i=0;i<14;i++){
@@ -594,8 +617,6 @@ cutClock=setInterval(()=>{
 if(cutFinished)return;
 $("cutTime").textContent=((performance.now()-cutStart)/1000).toFixed(1);
 cutRivalTimer+=.1;
-
-// 라이벌 샌드위치 제작 속도 완화: 첫 절단 7.5초, 이후 2.5초 간격
 if(cutRivalN<5&&cutRivalTimer>7.5+cutRivalN*2.5)cutRivalN++;
 $("cutRival").textContent=cutRivalN+" / 5";
 if(cutRivalN>=5&&cutN<5)$("cutFeedback").textContent="라이벌이 먼저 완성했어! 더 정확하게 잘라 봐!";
@@ -700,29 +721,163 @@ $("artBuilder").classList.remove("hidden");
 $("aInfo").textContent="선택: 0개 · 5개 이상 선택해 작품을 만들어 봐!";
 }
 }
+
+// 화려한 스트링아트 생성
+function renderStringArt(canvasId,values,isPlayer){
+const c=$(canvasId);
+const g=c.getContext("2d");
+const W=c.width,H=c.height;
+g.clearRect(0,0,W,H);
+
+// 네온 배경
+let bg=g.createLinearGradient(0,0,W,H);
+bg.addColorStop(0,isPlayer?"#101c42":"#30113f");
+bg.addColorStop(.5,isPlayer?"#172b52":"#172b4e");
+bg.addColorStop(1,"#080e25");
+g.fillStyle=bg;
+g.fillRect(0,0,W,H);
+
+const X=x=>45+(x+10)/20*(W-90);
+const Y=y=>H-35-(y+5)/95*(H-70);
+
+g.save();
+g.beginPath();
+g.rect(45,25,W-90,H-60);
+g.clip();
+
+// 별빛 효과
+for(let i=0;i<85;i++){
+let x=(i*137)%W;
+let y=(i*83)%H;
+g.fillStyle="rgba(255,255,255,.4)";
+g.beginPath();
+g.arc(x,y,1.2,0,Math.PI*2);
+g.fill();
+}
+
+// 격자
+g.strokeStyle="rgba(120,190,255,.13)";
+g.lineWidth=1;
+for(let x=-10;x<=10;x+=2){
+g.beginPath();
+g.moveTo(X(x),Y(-5));
+g.lineTo(X(x),Y(90));
+g.stroke();
+}
+for(let y=0;y<=90;y+=10){
+g.beginPath();
+g.moveTo(X(-10),Y(y));
+g.lineTo(X(10),Y(y));
+g.stroke();
+}
+
+// 다채로운 접선 다발
+let lineCount=0;
+for(let a=-9;a<=9.001;a+=.5){
+let hue=(lineCount*17+(isPlayer?185:290))%360;
+g.beginPath();
+g.moveTo(X(-10),Y(-20*a-a*a));
+g.lineTo(X(10),Y(20*a-a*a));
+g.strokeStyle=`hsl(${hue},95%,67%)`;
+g.lineWidth=1.3;
+g.globalAlpha=.68;
+g.stroke();
+lineCount++;
+}
+g.globalAlpha=1;
+
+// 선택한 접선과 대칭 접선 강조
+values.forEach((a,i)=>{
+[a,-a].forEach((v,j)=>{
+let hue=(i*55+(isPlayer?185:290)+j*30)%360;
+g.save();
+g.shadowBlur=13;
+g.shadowColor=`hsl(${hue},100%,65%)`;
+g.strokeStyle=`hsl(${hue},100%,75%)`;
+g.lineWidth=3;
+g.beginPath();
+g.moveTo(X(-10),Y(-20*v-v*v));
+g.lineTo(X(10),Y(20*v-v*v));
+g.stroke();
+g.restore();
+});
+});
+
+// 포물선 강조
+g.save();
+g.shadowBlur=16;
+g.shadowColor="#ffffff";
+g.strokeStyle="#ffffff";
+g.lineWidth=3;
+g.beginPath();
+for(let x=-9;x<=9;x+=.04){
+let y=x*x;
+if(x===-9)g.moveTo(X(x),Y(y));
+else g.lineTo(X(x),Y(y));
+}
+g.stroke();
+g.restore();
+
+// 접점 강조
+values.forEach(a=>{
+let px=X(a),py=Y(a*a);
+g.beginPath();
+g.arc(px,py,5,0,Math.PI*2);
+g.fillStyle="#ffffff";
+g.shadowBlur=14;
+g.shadowColor=isPlayer?"#42dcff":"#ff65db";
+g.fill();
+g.shadowBlur=0;
+});
+
+g.restore();
+
+// 테두리와 제목
+g.strokeStyle=isPlayer?"#42dcff":"#ff65db";
+g.lineWidth=4;
+g.strokeRect(4,4,W-8,H-8);
+g.fillStyle="#ffffff";
+g.font="bold 15px Arial";
+g.textAlign="center";
+g.fillText("y = x² · TANGENT ART",W/2,20);
+}
+
 function drawArt(){
 if(selectedA.length<5)return;
-artStarted=true;artStart=performance.now();$("artBox").classList.remove("hidden");
-let c=$("art"),g=c.getContext("2d"),W=c.width,H=c.height;
-g.fillStyle="#fff";g.fillRect(0,0,W,H);
-const X=x=>40+(x+10)/20*(W-80);
-const Y=y=>H-30-(y+5)/90*(H-60);
-g.strokeStyle="#e7e7e7";g.lineWidth=1;
-for(let x=-10;x<=10;x+=2){g.beginPath();g.moveTo(X(x),Y(-5));g.lineTo(X(x),Y(85));g.stroke()}
-for(let y=0;y<=80;y+=10){g.beginPath();g.moveTo(X(-10),Y(y));g.lineTo(X(10),Y(y));g.stroke()}
-g.strokeStyle="#333";g.lineWidth=2;g.beginPath();
-for(let x=-9;x<=9;x+=.05){let y=x*x;if(x===-9)g.moveTo(X(x),Y(y));else g.lineTo(X(x),Y(y))}
-g.stroke();
-let colors=["#e14b4b","#e87932","#239b83","#6d68c8","#2893cf","#d14b9a","#7a9d34","#a65a2a","#555"];
-let out="<b>내가 선택한 접선 방정식</b><br>";
-selectedA.forEach((a,i)=>{
-g.strokeStyle=colors[i%colors.length];g.lineWidth=2.5;
-g.beginPath();g.moveTo(X(-10),Y(-20*a-a*a));g.lineTo(X(10),Y(20*a-a*a));g.stroke();
-out+="<span style='color:"+colors[i%colors.length]+"'>●</span> a="+a+" : y = "+(2*a)+"x - "+(a*a)+"<br>";
+
+artStarted=true;
+artStart=performance.now();
+$("artBox").classList.remove("hidden");
+
+// 라이벌은 다른 접선 조합을 선택
+rivalA=[1,3,4,6,8,9];
+
+renderStringArt("art",selectedA,true);
+renderStringArt("rivalArt",rivalA,false);
+
+// 나의 접선 방정식
+let myOut="";
+selectedA.slice().sort((a,b)=>a-b).forEach(a=>{
+myOut+=`<p>🌈 a=${a} : y = ${2*a}x - ${a*a}</p>`;
 });
-$("equations").innerHTML=out;$("myLines").textContent=selectedA.length+"개";
-artRivalTime=12+Math.random()*5;$("rivalLines").textContent="6개";
+$("equations").innerHTML=myOut;
+
+// 라이벌 접선 방정식
+let rivalOut="";
+rivalA.forEach(a=>{
+rivalOut+=`<p>💎 a=${a} : y = ${2*a}x - ${a*a}</p>`;
+});
+$("rivalEquations").innerHTML=rivalOut;
+
+// 작품 개수 표시
+$("myLines").textContent=selectedA.length+"개";
+$("rivalLines").textContent=rivalA.length+"개";
+$("myLines2").textContent=selectedA.length+"개";
+$("rivalLines2").textContent=rivalA.length+"개";
+
+artRivalTime=12+Math.random()*5;
 }
+
 function finishArt(){
 if(!artStarted)return;
 let elapsed=(performance.now()-artStart)/1000;

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>SPEED RUSH TURBO 9.0</title>
+<title>SPEED RUSH TURBO 10.0</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#07101f;color:white;font-family:Arial,"Noto Sans KR",sans-serif}
-header{text-align:center;padding:16px;background:linear-gradient(110deg,#101c39,#075477);border-bottom:2px solid #42dcff}
+body{margin:0;background:#07101f;color:#fff;font-family:Arial,"Noto Sans KR",sans-serif}
+header{text-align:center;padding:15px;background:linear-gradient(110deg,#101c39,#075477);border-bottom:2px solid #42dcff}
 header h1{margin:0;color:#42dcff;letter-spacing:2px}
 main{max-width:850px;margin:auto;padding:12px}
 .panel{background:#142440;border:1px solid #345578;border-radius:16px;padding:15px;margin:13px 0}
@@ -64,7 +64,7 @@ td,th{border:1px solid #45617f;padding:8px;text-align:center}
 <main>
 <section id="home" class="panel start">
 <span class="badge">THE ULTIMATE CALCULUS CHALLENGE</span>
-<div class="hero">SPEED RUSH<br>TURBO 9.0</div>
+<div class="hero">SPEED RUSH<br>TURBO 10.0</div>
 <div style="font-size:55px">🏎️ 🏎️</div>
 <h2>3 ROUNDS · 1,000 METERS</h2>
 <p>라이벌과 같은 출발선에서 시작하는 미적분 레이싱!</p>
@@ -77,7 +77,6 @@ td,th{border:1px solid #45617f;padding:8px;text-align:center}
 </div>
 <p id="chosen">자동차를 선택해 줘!</p>
 <button id="start" class="gold" onclick="beginGame()" disabled>START RACE</button>
-<div id="count" style="font-size:40px;color:#ffd166"></div>
 </section>
 
 <section id="racePanel" class="panel hidden">
@@ -113,7 +112,7 @@ td,th{border:1px solid #45617f;padding:8px;text-align:center}
 <span></span>
 <button data-steer="down">⬇️ BRAKE</button>
 </div>
-<p class="small" id="status">작은 장애물을 피하며 달려! 전체 가로 장애물 관문에서만 문제가 출제돼.</p>
+<p class="small" id="status">작은 장애물을 피하며 달려! 가로 장애물 관문에서만 문제가 출제돼.</p>
 </section>
 
 <section id="r1" class="panel hidden">
@@ -237,22 +236,21 @@ sin의 값은 -1과 1 사이이므로 위 부등식이 성립해. x가 0으로 �
 </div>
 </div>
 
-<footer style="text-align:center;color:#8299b8;padding:20px">SPEED RUSH TURBO 9.0 · THINK, SOLVE & DRIVE</footer>
-
 <script>
 const $=id=>document.getElementById(id);
 const icons=["🏎️","🚗","🏁","🚙"];
 const lengths={1:500,2:250,3:250};
 
 let chosen=-1,round=0,score=0,rivalScore=0,roundScore=0;
-let player=0,rival=0,charge=0,speed=5,lane=2;
-let hits=0,frame=0,offset=0,smallObs=[],smallWait=70;
+let player=0,rival=0,charge=0,speed=0,lane=2;
+let hits=0,frame=0,offset=0,smallObs=[],smallWait=1.2;
 let boostFrames=0,steer="",running=false,raf=0;
-let missionFinished=false,atFinish=false,ended=false;
+let atFinish=false,ended=false;
 let selectedA=[],cutN=0,knifeX=10,targetX=22,cutErrors=0,cutStart=0,cutClock=null;
 let results=[],rivalLane=0;
-let nextGateAt=0,wallActive=false,gateBusy=false,wallIndex=0;
-let lastTime=0,lessonReady=false;
+let nextGateAt=0,gateBusy=false,wallActive=false,wallY=-120;
+let gateQuestion=null,lastTime=0,gateCount=0;
+let rivalSpeed=0;
 
 const road=$("road"),ctx=road.getContext("2d");
 
@@ -309,11 +307,7 @@ $(id).classList.remove("hidden");
 $("racePanel").classList.toggle("hidden",!["r1","r2","r3"].includes(id));
 }
 
-function beginGame(){
-if(chosen<0)return;
-$("start").disabled=true;
-startRound(1);
-}
+function beginGame(){if(chosen>=0)startRound(1)}
 
 function setupA(){
 selectedA=[];
@@ -336,26 +330,13 @@ $("r3Start").disabled=true;
 function startRound(n){
 pause();
 round=n;
-player=0;
-rival=0;
-roundScore=0;
-charge=0;
-speed=5;
-lane=2;
-rivalLane=0;
-hits=0;
-frame=0;
-offset=0;
-smallObs=[];
-smallWait=70;
-boostFrames=0;
-missionFinished=false;
-atFinish=false;
-ended=false;
-gateBusy=false;
-wallActive=false;
-wallIndex=0;
-lessonReady=false;
+player=0;rival=0;roundScore=0;charge=0;
+speed=0;lane=2;rivalLane=0;
+rivalSpeed=0;
+hits=0;frame=0;offset=0;smallObs=[];
+smallWait=1.2;boostFrames=0;
+atFinish=false;ended=false;
+gateBusy=false;wallActive=false;wallY=-120;gateCount=0;
 $("artBox").classList.add("hidden");
 $("learn").classList.add("hidden");
 $("quiz").classList.add("hidden");
@@ -363,22 +344,6 @@ $("cutOverlay").classList.add("hidden");
 show("r"+n);
 update();
 showLearning();
-}
-
-function update(){
-$("score").textContent=score;
-$("rs").textContent=roundScore;
-$("boostText").textContent=charge+"%";
-$("boostFill").style.width=charge+"%";
-$("boostNum").textContent=charge+"/100";
-$("boostBtn").disabled=charge<100||!running;
-$("roundText").textContent=round+" / 3";
-$("spd").textContent=Math.round(speed*20);
-$("hits").textContent=hits;
-$("dist").textContent=Math.floor(player);
-$("myHud").textContent=Math.floor(player)+"m";
-$("rivalHud").textContent=Math.floor(rival)+"m";
-$("rankHud").textContent=player>=rival?"1위":"2위";
 }
 
 function showLearning(){
@@ -392,8 +357,7 @@ $("status").textContent="📘 라운드 시작 개념 학습 · 레이스 정지
 
 function startRaceAfterLesson(){
 $("learn").classList.add("hidden");
-lessonReady=true;
-nextGateAt=performance.now()+8000;
+nextGateAt=performance.now()+7000;
 $("status").textContent="🏁 출발! 작은 장애물을 피하며 달려!";
 run();
 }
@@ -419,68 +383,75 @@ let dt=Math.min((now-lastTime)/1000,.05);
 lastTime=now;
 frame++;
 
-if(steer==="up")speed=Math.min(9,speed+dt*3);
-else if(steer==="down")speed=Math.max(2.5,speed-dt*4);
-else speed+=(5-speed)*dt*.8;
+if(steer==="up")speed=Math.min(25,speed+dt*18);
+else if(steer==="down")speed=Math.max(7,speed-dt*22);
+else speed+=(17-speed)*dt*1.3;
 
 if(boostFrames>0){
 boostFrames--;
-speed=Math.min(12,speed+.05);
+speed=Math.min(32,speed+dt*22);
 }
 
-offset=(offset+speed*dt*28)%100;
+offset=(offset+speed*dt*3.5)%100;
 
-// 작은 장애물은 일반 레이싱 구간에서만 생성
+// 작은 장애물은 일반 레이싱에서만 등장
 smallWait-=dt;
-if(smallWait<=0){
-smallObs.push({
-lane:Math.floor(Math.random()*3),
-y:-50,
-type:Math.random()<.5?"🚧":"🛢️",
-hit:false
-});
-smallWait=1.5+Math.random()*1.5;
+if(smallWait<=0&&!wallActive){
+smallObs.push({lane:Math.floor(Math.random()*3),y:-50,type:Math.random()<.5?"🚧":"🛢️",hit:false});
+smallWait=1.1+Math.random()*1.5;
 }
 
 smallObs.forEach(o=>{
-o.y+=speed*dt*38;
+o.y+=speed*dt*3.4;
 if(o.lane===lane&&o.y>520&&o.y<610&&!o.hit){
 o.hit=true;
 hits++;
-speed=Math.max(2.5,speed-1.3);
+speed=Math.max(7,speed-3);
 $("status").textContent="💥 작은 장애물 충돌! 차선을 바꿔 봐!";
 }
 });
 smallObs=smallObs.filter(o=>o.y<750);
 
-// 라이벌도 실제 주행처럼 속도와 차선을 변경
-let rivalSpeed=4.8+Math.sin(frame/90)*.45;
-let obstacleAhead=smallObs.find(o=>o.lane===rivalLane&&o.y>-80&&o.y<430);
+// 라이벌 가속, 감속 및 차선 변경
+let desired=16.2+Math.sin(frame/100)*2.2;
+if(boostFrames>0)desired+=1.5;
+rivalSpeed+=(desired-rivalSpeed)*dt*.8;
 
+let obstacleAhead=smallObs.find(o=>o.lane===rivalLane&&o.y>0&&o.y<430);
 if(obstacleAhead){
-let options=[0,1,2].filter(l=>l!==rivalLane&&!smallObs.some(o=>o.lane===l&&o.y>obstacleAhead.y-70&&o.y<obstacleAhead.y+100));
+let options=[0,1,2].filter(l=>l!==rivalLane&&!smallObs.some(o=>o.lane===l&&o.y>obstacleAhead.y-90&&o.y<obstacleAhead.y+100));
 if(options.length)rivalLane=options[Math.floor(Math.random()*options.length)];
 }
-if(frame%190===0&&!obstacleAhead){
+if(frame%150===0&&!obstacleAhead){
 let choices=[0,1,2].filter(x=>x!==rivalLane);
 rivalLane=choices[Math.floor(Math.random()*choices.length)];
 }
 
-rival+=rivalSpeed*dt*.055;
-player+=speed*dt*.055;
+rival+=rivalSpeed*dt*.9;
+player+=speed*dt*.9;
 player=Math.min(player,lengths[round]);
-rival=Math.min(rival,lengths[round]);
 
-// 관문은 8초 간격. 이때만 전체 가로 장애물과 문제가 등장
-if(now>=nextGateAt&&player<lengths[round]-8&&!gateBusy){
+// 7초가 지나면 즉시 문제를 띄우지 않고, 가로 장애물이 먼저 접근
+if(!wallActive&&!gateBusy&&now>=nextGateAt&&player<lengths[round]-20){
+wallActive=true;
+wallY=-100;
 gateBusy=true;
+$("status").textContent="🚧 전방에 전체 가로 장애물 등장!";
+}
+
+// 가로 장애물이 실제로 다가와 정지선에 도달하면 문제 출제
+if(wallActive){
+wallY+=speed*dt*3.4;
+if(wallY>=485){
+wallY=485;
 pause();
 showBarrierQuestion();
 return;
 }
+}
 
 draw();
-if(frame%4===0)update();
+if(frame%3===0)update();
 
 if(player>=lengths[round]){
 player=lengths[round];
@@ -490,7 +461,6 @@ update();
 finishRace();
 return;
 }
-
 raf=requestAnimationFrame(tick);
 }
 
@@ -524,32 +494,30 @@ ctx.stroke();
 }
 ctx.setLineDash([]);
 
-// 일반 주행의 작은 장애물
+// 작은 장애물
 smallObs.forEach(o=>{
 ctx.font="42px Arial";
 ctx.textAlign="center";
 ctx.fillText(o.type,60+o.lane*160+80,o.y);
 });
 
-// 라이벌의 실제 거리 차이를 화면 높이와 크기로 표현
+// 거리 차이에 따라 라이벌의 위치와 크기 변화
 let difference=rival-player;
-let rivalY=580-difference*1.15;
-rivalY=Math.max(105,Math.min(650,rivalY));
-let rivalSize=Math.max(24,Math.min(54,54-Math.abs(difference)*.075));
+let rivalY=580-difference*1.2;
+rivalY=Math.max(85,Math.min(650,rivalY));
+let rivalSize=Math.max(23,Math.min(54,54-Math.abs(difference)*.065));
 let rivalX=60+rivalLane*160+80;
 
-ctx.save();
 ctx.textAlign="center";
 ctx.font=rivalSize+"px Arial";
 ctx.fillText("🏎️",rivalX,rivalY);
 ctx.fillStyle="#ffdf74";
 ctx.font="bold 13px Arial";
 ctx.fillText("RIVAL",rivalX,rivalY-rivalSize*.8);
-ctx.restore();
 
-// 내 자동차는 카메라 중심 아래쪽에 고정
+// 부스터 효과
 if(boostFrames>0){
-for(let i=0;i<16;i++){
+for(let i=0;i<14;i++){
 let x=60+lane*160+80+(Math.random()-.5)*38;
 let y=610+Math.random()*70;
 ctx.fillStyle=["#fff4a3","#ff9c32","#ff4d22"][i%3];
@@ -569,27 +537,40 @@ ctx.font="58px Arial";
 ctx.textAlign="center";
 ctx.fillText(icons[chosen],60+lane*160+80,590);
 
-// 전체 가로 장애물은 문제 관문에서만 표시
+// 가로 장애물은 7초마다 실제로 도로 위로 이동
 if(wallActive){
 ctx.fillStyle="#d53d3d";
-ctx.fillRect(65,490,470,62);
+ctx.fillRect(65,wallY,470,65);
 ctx.fillStyle="#fff";
 ctx.font="bold 23px Arial";
-ctx.fillText("🚧  BARRIER  🚧",300,530);
+ctx.fillText("🚧  BARRIER  🚧",300,wallY+41);
 }
+}
+
+function update(){
+$("score").textContent=score;
+$("rs").textContent=roundScore;
+$("boostText").textContent=charge+"%";
+$("boostFill").style.width=charge+"%";
+$("boostNum").textContent=charge+"/100";
+$("boostBtn").disabled=charge<100||!running;
+$("roundText").textContent=round+" / 3";
+$("spd").textContent=Math.round(speed*12);
+$("hits").textContent=hits;
+$("dist").textContent=Math.floor(player);
+$("myHud").textContent=Math.floor(player)+"m";
+$("rivalHud").textContent=Math.floor(rival)+"m";
+$("rankHud").textContent=player>=rival?"1위":"2위";
 }
 
 function showBarrierQuestion(){
 pause();
-wallActive=true;
 draw();
 $("quiz").classList.remove("hidden");
-
 let list=questions[round];
-let q=list[wallIndex%list.length];
+let q=list[gateCount%list.length];
 gateQuestion=q;
-
-$("qTag").textContent="ROUND "+round+" · BARRIER "+(wallIndex+1);
+$("qTag").textContent="ROUND "+round+" · BARRIER "+(gateCount+1);
 $("qCat").textContent=q.cat;
 $("qText").textContent=q.q;
 $("qFeedback").textContent="";
@@ -625,14 +606,15 @@ if(ok){
 score+=100;
 roundScore+=100;
 charge=Math.min(100,charge+25);
+gateCount++;
 wallActive=false;
-wallIndex++;
+wallY=-100;
 gateBusy=false;
 $("quiz").classList.add("hidden");
-$("status").textContent="⭕ 정답! 가로 장애물 해제! 부스터 +25%";
-nextGateAt=performance.now()+8000;
-update();
+$("status").textContent="⭕ 정답! 장애물 제거! 부스터 +25%";
+nextGateAt=performance.now()+7000;
 draw();
+update();
 run();
 }else{
 $("qFeedback").textContent="❌ 다시 도전해 봐! "+q.why;
@@ -649,53 +631,33 @@ update();
 
 function finishRace(){
 pause();
-if(round===2){
-cutting();
-return;
-}
-if(round===3){
-showArt();
-return;
-}
+if(round===2){cutting();return}
+if(round===3){showArt();return}
 complete();
 }
 
 function setupArt(){
 let c=$("art"),g=c.getContext("2d");
 let W=c.width,H=c.height;
-g.fillStyle="white";
-g.fillRect(0,0,W,H);
+g.fillStyle="white";g.fillRect(0,0,W,H);
 const X=x=>45+(x+10)/20*(W-90);
 const Y=y=>H-35-(y+5)/90*(H-70);
-
 g.strokeStyle="#e5e9ef";
 for(let x=-10;x<=10;x++){
-g.beginPath();
-g.moveTo(X(x),Y(-5));
-g.lineTo(X(x),Y(85));
-g.stroke();
+g.beginPath();g.moveTo(X(x),Y(-5));g.lineTo(X(x),Y(85));g.stroke();
 }
-
-g.strokeStyle="#111";
-g.lineWidth=3;
-g.beginPath();
+g.strokeStyle="#111";g.lineWidth=3;g.beginPath();
 for(let x=-9;x<=9;x+=.05){
 let y=x*x;
-if(x===-9)g.moveTo(X(x),Y(y));
-else g.lineTo(X(x),Y(y));
+if(x===-9)g.moveTo(X(x),Y(y));else g.lineTo(X(x),Y(y));
 }
 g.stroke();
-
 let colors=["#e14b4b","#e87932","#239b83","#6d68c8"];
 let out="<b>선택한 접선 방정식</b><br>";
-
 selectedA.forEach((a,i)=>{
-g.strokeStyle=colors[i];
-g.lineWidth=2.5;
-g.beginPath();
+g.strokeStyle=colors[i];g.lineWidth=2.5;g.beginPath();
 g.moveTo(X(-10),Y(-20*a-a*a));
-g.lineTo(X(10),Y(20*a-a*a));
-g.stroke();
+g.lineTo(X(10),Y(20*a-a*a));g.stroke();
 out+="<span style='color:"+colors[i]+"'>●</span> a="+a+" : y = "+2*a+"x - "+a*a+"<br>";
 });
 $("equations").innerHTML=out;
@@ -707,18 +669,12 @@ $("artBox").classList.remove("hidden");
 setupArt();
 }
 
-function missionDone(){
-missionFinished=true;
-complete();
-}
+function missionDone(){complete()}
 
 function cutting(){
 pause();
 $("cutOverlay").classList.remove("hidden");
-cutN=0;
-cutErrors=0;
-knifeX=10;
-targetX=22;
+cutN=0;cutErrors=0;knifeX=10;targetX=22;
 cutStart=performance.now();
 $("cutTime").textContent="0.0s";
 showCut();
@@ -774,11 +730,8 @@ let win=player>=rival;
 let bonus=win?300:100;
 score+=bonus;
 roundScore+=bonus;
-if(win)rivalScore+=100;
-else rivalScore+=300;
-
+if(win)rivalScore+=100;else rivalScore+=300;
 results.push({r:round,s:roundScore,p:win?1:2});
-
 $("myD").textContent=Math.round(player)+"m";
 $("rivalD").textContent=Math.round(rival)+"m";
 $("place").textContent=win?"1위":"2위";
@@ -794,9 +747,7 @@ if(round<3){
 let next=round+1;
 if(next===3)setupA();
 startRound(next);
-}else{
-final();
-}
+}else final();
 }
 
 function final(){
@@ -811,7 +762,7 @@ $("table").innerHTML="<tr><th>라운드</th><th>내 점수</th><th>순위</th></
 results.map(r=>"<tr><td>"+r.r+"</td><td>"+r.s+"</td><td>"+r.p+"위</td></tr>").join("");
 }
 
-// iPad 터치 및 키보드 조작
+// iPad 터치 조작
 document.querySelectorAll("[data-steer]").forEach(btn=>{
 const dir=btn.dataset.steer;
 let repeat=null;
@@ -821,10 +772,8 @@ try{btn.setPointerCapture(e.pointerId)}catch(err){}
 if(dir==="left"||dir==="right"){
 moveLane(dir);
 clearInterval(repeat);
-repeat=setInterval(()=>moveLane(dir),240);
-}else{
-steer=dir;
-}
+repeat=setInterval(()=>moveLane(dir),230);
+}else steer=dir;
 });
 const release=e=>{
 e.preventDefault();

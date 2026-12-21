@@ -594,7 +594,9 @@ cutClock=setInterval(()=>{
 if(cutFinished)return;
 $("cutTime").textContent=((performance.now()-cutStart)/1000).toFixed(1);
 cutRivalTimer+=.1;
-if(cutRivalN<5&&cutRivalTimer>5.8+cutRivalN*1.8)cutRivalN++;
+
+// 라이벌 샌드위치 제작 속도 완화: 첫 절단 7.5초, 이후 2.5초 간격
+if(cutRivalN<5&&cutRivalTimer>7.5+cutRivalN*2.5)cutRivalN++;
 $("cutRival").textContent=cutRivalN+" / 5";
 if(cutRivalN>=5&&cutN<5)$("cutFeedback").textContent="라이벌이 먼저 완성했어! 더 정확하게 잘라 봐!";
 },100);
@@ -618,7 +620,7 @@ $("cutFeedback").textContent="✨ 정확하게 잘랐어!";
 if(cutN>=5){
 cutFinished=true;clearInterval(cutClock);
 let elapsed=(performance.now()-cutStart)/1000;
-let myWin=elapsed<14.5;
+let myWin=elapsed<17.5;
 if(myWin){score+=200;roundScore+=200}else rivalScore+=200;
 setTimeout(()=>showResult(myWin,"샌드위치 5회 절단 완료! "+(myWin?"더 빠르게 완성했어!":"라이벌이 먼저 완성했어.")),500);
 return;
